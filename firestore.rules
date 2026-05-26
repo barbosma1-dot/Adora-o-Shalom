@@ -1,0 +1,126 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email.lower() == "barbosma1@gmail.com" ||
+         (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'user') == 'admin'));
+    }
+
+    function isMissionMember(missionId) {
+      return isAuthenticated() && 
+        (isAdmin() || 
+         (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('missionId', '') == missionId));
+    }
+
+    function isMissionResponsible(missionId) {
+      return isAuthenticated() && 
+        (isAdmin() || 
+         (exists(/databases/$(database)/documents/missions/$(missionId)) &&
+          request.auth.uid in get(/databases/$(database)/documents/missions/$(missionId)).data.get('responsibleIds', [])));
+    }
+
+    function isValidSlot(data) {
+      return data.get('startTime', null) is timestamp &&
+             data.get('participants', []) is list &&
+             data.get('participantIds', []) is list &&
+             (data.get('endTime', null) == null || data.get('endTime', null) is timestamp) &&
+             (data.get('createdAt', null) == null || data.get('createdAt', null) is timestamp) &&
+             (data.get('name', null) == null || data.get('name', null) is string) &&
+             (data.get('isMass', null) == null || data.get('isMass', null) is bool) &&
+             (data.get('isCancelled', null) == null || data.get('isCancelled', null) is bool) &&
+             (data.get('seriesId', null) == null || data.get('seriesId', null) is string) &&
+             (data.get('type', null) == null || data.get('type', null) in ['single', 'weekly', 'perpetual']);
+    }
+
+    function onlyParticipantsChanged() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['participants', 'participantIds']);
+    }
+
+    function isValidUser(data) {
+      return data.get('uid', null) is string &&
+             data.get('displayName', null) is string &&
+             data.get('email', null) is string &&
+             data.get('role', null) in ['admin', 'user'] &&
+             data.get('status', null) in ['active', 'pending'] &&
+             (data.get('missionId', null) == null || data.get('missionId', null) is string) &&
+             (data.get('phone', null) == null || data.get('phone', null) is string) &&
+             (data.get('engagement', null) == null || data.get('engagement', null) in ['Amigo', 'Obra', 'Cal', 'CV']) &&
+             (data.get('formativeLevel', null) == null || data.get('formativeLevel', null) in ['P1', 'P2', 'D1', 'D2', 'Temporário', 'Definitivo']);
+    }
+
+    // User profiles
+    match /users/{userId} {
+      // Users can read their own profile. Admins can read all.
+      // Members and Responsibles can read profiles of users in their mission.
+      allow read: if isOwner(userId) || 
+        (isAuthenticated() && (isMissionMember(resource.data.get('missionId', '')) || isMissionResponsible(resource.data.get('missionId', ''))));
+      
+      // Users can update their own missionId and status to 'pending'
+      allow create: if (isOwner(userId) || isAdmin()) && (isAdmin() || isValidUser(request.resource.data));
+      
+      // Responsibles can approve members in their mission
+      // Users can update their own profile (phone, displayName)
+      allow update: if (isOwner(userId) || 
+        (isAuthenticated() && isMissionResponsible(resource.data.get('missionId', '')))) && (isAdmin() || isValidUser(request.resource.data));
+    }
+
+    // Slots - Global match for collectionGroup reads
+    match /{path=**}/slots/{slotId} {
+      allow read: if isAuthenticated();
+    }
+
+    // Slots - Specific match for writes
+    match /missions/{missionId}/slots/{slotId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && 
+        (isAdmin() || isMissionResponsible(missionId) || isMissionMember(missionId));
+        
+      allow delete: if isAuthenticated() && (isAdmin() || isMissionResponsible(missionId) || isMissionMember(missionId));
+        
+      allow update: if isAuthenticated() && (
+        ((isAdmin() || isMissionResponsible(missionId) || isMissionMember(missionId)) && isValidSlot(request.resource.data)) ||
+        (onlyParticipantsChanged() && isValidSlot(request.resource.data))
+      );
+    }
+
+    // Missions
+    match /missions/{missionId} {
+      // Missions are visible to everyone so they can choose one
+      allow read: if isAuthenticated();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || isMissionResponsible(missionId);
+    }
+
+    // Series
+    match /missions/{missionId}/series/{seriesId} {
+      allow read: if isAuthenticated();
+      allow create, update, delete: if isAuthenticated() && (isAdmin() || isMissionResponsible(missionId) || isMissionMember(missionId));
+    }
+
+    // Notifications
+    function isValidNotification(data) {
+      return data.get('title', null) is string &&
+             data.get('body', null) is string &&
+             data.get('type', null) in ['vacant_slot', 'mission_update', 'system'] &&
+             data.get('read', null) is bool &&
+             data.get('createdAt', null) is timestamp;
+    }
+
+    match /users/{userId}/notifications/{notificationId} {
+      allow read, update, delete: if isOwner(userId);
+      allow create: if isAuthenticated() && isValidNotification(request.resource.data);
+    }
+  }
+}

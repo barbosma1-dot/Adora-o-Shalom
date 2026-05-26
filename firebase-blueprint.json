@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile information including phone number, role, and mission assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "missionId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "active"] }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "A specific mission or group with its own schedule and multiple responsibles.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "responsibleIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "responsibleIds"]
+    },
+    "ScheduleSlot": {
+      "title": "Schedule Slot",
+      "description": "A specific time slot within a mission's schedule.",
+      "type": "object",
+      "properties": {
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "uid": { "type": "string" },
+              "displayName": { "type": "string" },
+              "phone": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["startTime", "endTime"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for the user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["vacant_slot", "mission_update", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "link": { "type": "string" }
+      },
+      "required": ["title", "body", "type", "read", "createdAt"]
+    },
+    "Series": {
+      "title": "Adoration Series",
+      "description": "Configuration for recurring adoration slots.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["weekly", "perpetual"] },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "selectedDays": { "type": "array", "items": { "type": "integer" } },
+        "weeklyParticipants": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "active"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Global user profiles."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications."
+    },
+    "/missions/{missionId}": {
+      "schema": "Mission",
+      "description": "Mission details."
+    },
+    "/missions/{missionId}/slots/{slotId}": {
+      "schema": "ScheduleSlot",
+      "description": "Time slots for a mission."
+    },
+    "/missions/{missionId}/series/{seriesId}": {
+      "schema": "Series",
+      "description": "Recurring adoration configurations."
+    }
+  }
+}

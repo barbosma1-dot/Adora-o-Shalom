@@ -1,0 +1,5 @@
+{
+  "name": "Adoração Shalom",
+  "description": "App for controlling adoration schedules with mission-based isolation and Google authentication.",
+  "requestFramePermissions": ["notifications"]
+}
