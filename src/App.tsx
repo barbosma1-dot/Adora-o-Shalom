@@ -116,6 +116,25 @@ export default function App() {
   const [user, setUser] = useState<SupabaseUser | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const isSSOInProgress = useRef(false);
+
+  // Synchronously initialize SSO ref on first render
+  if (typeof window !== 'undefined' && !isSSOInProgress.current) {
+    const hasTokens = () => {
+      const searchParams = new URLSearchParams(window.location.search);
+      if (searchParams.has('access_token') && searchParams.has('refresh_token')) return true;
+      const hash = window.location.hash;
+      if (hash) {
+        const hashParams = new URLSearchParams(hash.replace(/^#/, ''));
+        if (hashParams.has('access_token') && hashParams.has('refresh_token')) return true;
+      }
+      return false;
+    };
+    if (hasTokens()) {
+      isSSOInProgress.current = true;
+    }
+  }
+
   const [missions, setMissions] = useState<Mission[]>([]);
   const [selectedMission, setSelectedMission] = useState<Mission | null>(null);
   const [slots, setSlots] = useState<ScheduleSlot[]>([]);
@@ -526,6 +545,79 @@ export default function App() {
     }
   }, [isAdmin, profile, missions, selectedMission]);
 
+  // SSO Integration
+  useEffect(() => {
+    if (!supabase) return;
+
+    const handleSSO = async () => {
+      const getParam = (name: string): string | null => {
+        const searchParams = new URLSearchParams(window.location.search);
+        let value = searchParams.get(name);
+        if (value) return value;
+
+        const hash = window.location.hash;
+        if (hash) {
+          const hashParams = new URLSearchParams(hash.replace(/^#/, ''));
+          value = hashParams.get(name);
+          if (value) return value;
+        }
+        return null;
+      };
+
+      const accessToken = getParam('access_token');
+      const refreshToken = getParam('refresh_token');
+
+      if (accessToken && refreshToken) {
+        setLoading(true);
+        try {
+          const { error } = await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken
+          });
+          
+          if (error) {
+            console.error('SSO Authentication failed:', error);
+            toast.error('Falha na autenticação automática por SSO.');
+          } else {
+            toast.success('Autenticado via SSO com sucesso!');
+          }
+        } catch (err: any) {
+          console.error('SSO unexpected error:', err);
+        } finally {
+          // Clear SSO parameters from the URL
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('access_token');
+            url.searchParams.delete('refresh_token');
+            
+            let hash = url.hash;
+            if (hash) {
+              const hashCleaned = hash.replace(/^#/, '');
+              const hashParams = new URLSearchParams(hashCleaned);
+              hashParams.delete('access_token');
+              hashParams.delete('refresh_token');
+              const newHash = hashParams.toString();
+              url.hash = newHash ? `#${newHash}` : '';
+            }
+            window.history.replaceState({}, '', url.toString());
+          } catch (urlErr) {
+            console.error('Error clearing URL parameters:', urlErr);
+          }
+          
+          isSSOInProgress.current = false;
+          
+          // Verify if user is authenticated now, otherwise show normal login
+          const { data: { user: currentUser } } = await supabase.auth.getUser();
+          if (!currentUser) {
+            setLoading(false);
+          }
+        }
+      }
+    };
+
+    handleSSO();
+  }, []);
+
   // Auth Listener
   useEffect(() => {
     if (!supabase) {
@@ -538,7 +630,9 @@ export default function App() {
       if (!supabaseUser) {
         setProfile(null);
         setIsAdmin(false);
-        setLoading(false);
+        if (!isSSOInProgress.current) {
+          setLoading(false);
+        }
       }
     });
 
