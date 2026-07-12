@@ -700,8 +700,20 @@ export default function App() {
       }
 
       if (data) {
+        let finalRole = data.role;
+        if (user.email?.toLowerCase() === 'barbosma1@gmail.com' && data.role !== 'admin') {
+          try {
+            await supabase.from('users').update({ role: 'admin' }).eq('uid', user.id);
+            finalRole = 'admin';
+            console.log('Role updated to admin automatically for barbosma1@gmail.com');
+          } catch (updateErr) {
+            console.error('Failed to auto-update admin role in DB:', updateErr);
+          }
+        }
+
         const userData = {
           ...data,
+          role: finalRole,
           missionId: data.mission_id,
           fullName: data.full_name,
           photoURL: data.photo_url,
