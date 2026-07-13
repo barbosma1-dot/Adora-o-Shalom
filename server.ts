@@ -119,6 +119,144 @@ async function startServer() {
     }
   });
 
+  // API Route for summary reports
+  app.get("/api/reports/summary", async (req, res) => {
+    const authHeader = req.headers["authorization"];
+    const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+
+    if (!supabaseUrl || !supabaseKey) {
+      return res.status(500).json({ error: "Supabase credentials not configured in settings." });
+    }
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({ error: "Unauthorized: Missing Authorization header" });
+    }
+
+    const token = authHeader.substring(7).trim();
+    if (token !== supabaseKey) {
+      return res.status(401).json({ error: "Unauthorized: Invalid service role key" });
+    }
+
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    try {
+      // Fetch all missions
+      const { data: missions, error: missionsError } = await supabase
+        .from("missions")
+        .select("*");
+
+      if (missionsError) throw missionsError;
+
+      // Fetch all users
+      const { data: users, error: usersError } = await supabase
+        .from("users")
+        .select("*");
+
+      if (usersError) throw usersError;
+
+      // Fetch all slots
+      const { data: slots, error: slotsError } = await supabase
+        .from("adoration_slots")
+        .select("*");
+
+      if (slotsError) throw slotsError;
+
+      const report = (missions || []).map((mission: any) => {
+        const missionId = mission.id;
+        const missionName = mission.name;
+
+        // Filter users in this mission
+        const missionUsers = (users || []).filter((u: any) => u.mission_id === missionId);
+
+        // 1. total de participantes por nível de engagement (Amigo/Obra/Cal/CV)
+        const engagementCounts: Record<string, number> = {
+          "Amigo": 0,
+          "Obra": 0,
+          "Cal": 0,
+          "CV": 0,
+          "Outros": 0
+        };
+
+        for (const u of missionUsers) {
+          const eng = u.engagement;
+          if (eng === "Amigo") engagementCounts["Amigo"]++;
+          else if (eng === "Obra") engagementCounts["Obra"]++;
+          else if (eng === "Cal") engagementCounts["Cal"]++;
+          else if (eng === "CV") engagementCounts["CV"]++;
+          else engagementCounts["Outros"]++;
+        }
+
+        // Filter slots for this mission
+        const missionSlots = (slots || []).filter((s: any) => s.mission_id === missionId);
+
+        // 2. total de horários de adoração (ScheduleSlot) preenchidos vs. vagos, por missão
+        let preenchidos = 0;
+        let vagos = 0;
+        let cancelados = 0;
+
+        for (const s of missionSlots) {
+          if (s.is_cancelled) {
+            cancelados++;
+          } else {
+            const participantCount = s.participants
+              ? (Array.isArray(s.participants)
+                ? s.participants.length
+                : 0)
+              : 0;
+
+            if (participantCount > 0) {
+              preenchidos++;
+            } else {
+              vagos++;
+            }
+          }
+        }
+
+        // 3. total de participantes com isWeekly = true por missão (frequência semanal)
+        const weeklyUids = new Set<string>();
+        let totalWeeklyAssignments = 0;
+
+        for (const s of missionSlots) {
+          if (s.is_cancelled) continue;
+          if (s.participants && Array.isArray(s.participants)) {
+            for (const p of s.participants) {
+              if (p && p.isWeekly === true) {
+                weeklyUids.add(p.uid);
+                totalWeeklyAssignments++;
+              }
+            }
+          }
+        }
+
+        return {
+          mission_id: missionId,
+          mission_name: missionName,
+          engagement_summary: engagementCounts,
+          slots_summary: {
+            total: missionSlots.length,
+            preenchidos,
+            vagos,
+            cancelados
+          },
+          weekly_frequency_summary: {
+            unique_weekly_participants: weeklyUids.size,
+            total_weekly_assignments: totalWeeklyAssignments,
+            participant_uids: Array.from(weeklyUids)
+          }
+        };
+      });
+
+      res.json({
+        report_timestamp: new Date().toISOString(),
+        summary: report
+      });
+    } catch (error: any) {
+      console.error("Summary Report Error:", error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
