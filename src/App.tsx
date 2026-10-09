@@ -645,32 +645,32 @@ export default function App() {
           <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6 text-amber-600">
             <AlertTriangle size={32} />
           </div>
-          <h1 className="text-2xl font-serif mb-4 text-[#5A5A40]">Configuração do Supabase</h1>
+          <h1 className="text-2xl font-serif mb-4 text-[#9A6F08]">Configuração do Supabase</h1>
           <p className="text-gray-600 mb-6">
             O Supabase não foi configurado ou as chaves são inválidas. 
             Vá em <strong>Settings &rsaquo; Secrets</strong> e adicione:
           </p>
-          <div className="bg-[#F5F5F0] p-6 rounded-2xl text-left space-y-4 mb-8">
+          <div className="bg-[#FBF6E9] p-6 rounded-2xl text-left space-y-4 mb-8">
             <div>
-              <p className="text-[10px] font-bold text-[#5A5A40] uppercase tracking-widest mb-1">Passo 1</p>
+              <p className="text-[10px] font-bold text-[#9A6F08] uppercase tracking-widest mb-1">Passo 1</p>
               <p className="text-sm font-medium">Crie um projeto em <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" className="underline">supabase.com</a></p>
             </div>
             <div>
-              <p className="text-[10px] font-bold text-[#5A5A40] uppercase tracking-widest mb-1">Passo 2</p>
+              <p className="text-[10px] font-bold text-[#9A6F08] uppercase tracking-widest mb-1">Passo 2</p>
               <p className="text-xs text-gray-500">Adicione as variáveis no AI Studio:</p>
-              <ul className="list-disc list-inside text-xs mt-2 space-y-1 font-mono text-[#5A5A40]">
+              <ul className="list-disc list-inside text-xs mt-2 space-y-1 font-mono text-[#9A6F08]">
                 <li>VITE_SUPABASE_URL</li>
                 <li>VITE_SUPABASE_ANON_KEY</li>
               </ul>
             </div>
             <div className="pt-2">
-              <p className="text-[10px] font-bold text-[#5A5A40] uppercase tracking-widest mb-1 font-sans">Dica</p>
+              <p className="text-[10px] font-bold text-[#9A6F08] uppercase tracking-widest mb-1 font-sans">Dica</p>
               <p className="text-[11px] text-amber-800 bg-amber-50 p-2 rounded italic">Use a 'Project URL' e a 'anon public key' encontradas em Settings &rsaquo; API do Supabase.</p>
             </div>
           </div>
           <button 
             onClick={() => window.location.reload()}
-            className="w-full bg-[#5A5A40] text-white py-4 rounded-full font-medium hover:bg-[#4A4A30] transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-[#9A6F08] text-white py-4 rounded-full font-medium hover:bg-[#7F5A05] transition-colors flex items-center justify-center gap-2"
           >
             <RefreshCw size={18} /> Verificar Novamente
           </button>
@@ -2180,11 +2180,11 @@ export default function App() {
     return (
       <>
         <Toaster position="top-center" richColors />
-        <div className="min-h-screen bg-[#F5F5F0] flex items-center justify-center">
+        <div className="min-h-screen bg-[#FBF6E9] flex items-center justify-center">
           <motion.div 
             animate={{ rotate: 360 }}
             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-            className="w-8 h-8 border-4 border-[#5A5A40] border-t-transparent rounded-full"
+            className="w-8 h-8 border-4 border-[#9A6F08] border-t-transparent rounded-full"
           />
         </div>
       </>
@@ -2195,38 +2195,36 @@ export default function App() {
     return (
       <>
         <Toaster position="top-center" richColors />
-        <div className="min-h-screen bg-[#F5F5F0] flex flex-col items-center justify-center p-6">
+        <div className="min-h-screen bg-[#FBF6E9] flex flex-col items-center justify-center p-6">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-md w-full bg-white rounded-[32px] p-10 shadow-xl"
           >
-            <div className="w-20 h-20 bg-[#5A5A40] rounded-full flex items-center justify-center mx-auto mb-8">
-              <Calendar className="text-white w-10 h-10" />
-            </div>
-            <h1 className="text-4xl font-serif text-[#1A1A1A] mb-2 text-center">Adoração Shalom</h1>
-            <p className="text-[#5A5A40] mb-8 font-serif italic text-center">Organize seus momentos de fé e adoração.</p>
+            <img src="/logo.png" alt="Adoração Sh" className="w-28 h-28 rounded-[28px] shadow-md mx-auto mb-8" />
+            <h1 className="text-4xl font-serif text-[#2A2112] mb-2 text-center">Adoração Shalom</h1>
+            <p className="text-[#9A6F08] mb-8 font-serif italic text-center">Organize seus momentos de fé e adoração.</p>
             
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#5A5A40] uppercase tracking-wider mb-1 ml-4">Email</label>
+                <label className="block text-xs font-bold text-[#9A6F08] uppercase tracking-wider mb-1 ml-4">Email</label>
                 <input 
                   type="email" 
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-6 py-4 bg-[#F5F5F0] rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#5A5A40]/20"
+                  className="w-full px-6 py-4 bg-[#FBF6E9] rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#9A6F08]/20"
                   placeholder="exemplo@email.com"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#5A5A40] uppercase tracking-wider mb-1 ml-4">Senha</label>
+                <label className="block text-xs font-bold text-[#9A6F08] uppercase tracking-wider mb-1 ml-4">Senha</label>
                 <input 
                   type="password" 
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-6 py-4 bg-[#F5F5F0] rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#5A5A40]/20"
+                  className="w-full px-6 py-4 bg-[#FBF6E9] rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#9A6F08]/20"
                   placeholder="••••••••"
                 />
               </div>
@@ -2237,7 +2235,7 @@ export default function App() {
                     type="button"
                     onClick={handleResetPassword}
                     disabled={isResettingPassword}
-                    className="text-[10px] font-bold text-[#5A5A40] uppercase tracking-widest hover:underline disabled:opacity-50"
+                    className="text-[10px] font-bold text-[#9A6F08] uppercase tracking-widest hover:underline disabled:opacity-50"
                   >
                     {isResettingPassword ? 'Enviando...' : 'Esqueci minha senha'}
                   </button>
@@ -2247,7 +2245,7 @@ export default function App() {
               <button 
                 type="submit"
                 disabled={isLoggingIn}
-                className="w-full bg-[#5A5A40] text-white py-4 rounded-full font-medium hover:bg-[#4A4A30] transition-colors flex items-center justify-center gap-3 disabled:opacity-50 mt-4"
+                className="w-full bg-[#9A6F08] text-white py-4 rounded-full font-medium hover:bg-[#7F5A05] transition-colors flex items-center justify-center gap-3 disabled:opacity-50 mt-4"
               >
                 {isLoggingIn ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -2258,7 +2256,7 @@ export default function App() {
 
             <button 
               onClick={() => setIsSignUp(!isSignUp)}
-              className="w-full text-[#5A5A40] text-sm mt-6 hover:underline"
+              className="w-full text-[#9A6F08] text-sm mt-6 hover:underline"
             >
               {isSignUp ? 'Já tem uma conta? Entre aqui' : 'Não tem uma conta? Cadastre-se'}
             </button>
@@ -2272,16 +2270,16 @@ export default function App() {
     return (
       <>
         <Toaster position="top-center" richColors />
-        <div className="min-h-screen bg-[#F5F5F0] flex items-center justify-center p-6">
+        <div className="min-h-screen bg-[#FBF6E9] flex items-center justify-center p-6">
           <div className="max-w-md w-full bg-white rounded-[32px] p-10 shadow-xl text-center">
             <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6 text-amber-600">
               <Lock size={28} />
             </div>
-            <h2 className="text-2xl font-serif text-[#1A1A1A] mb-3">Acesso desativado</h2>
-            <p className="text-[#5A5A40] mb-8">
+            <h2 className="text-2xl font-serif text-[#2A2112] mb-3">Acesso desativado</h2>
+            <p className="text-[#9A6F08] mb-8">
               Seu cadastro está inativo no cadastro central da Comunidade. Se isso for um engano, fale com o responsável da sua missão ou regional.
             </p>
-            <button onClick={handleLogout} className="text-[#5A5A40] inline-flex items-center gap-2 hover:underline">
+            <button onClick={handleLogout} className="text-[#9A6F08] inline-flex items-center gap-2 hover:underline">
               <LogOut size={18} /> Sair
             </button>
           </div>
@@ -2294,11 +2292,11 @@ export default function App() {
     return (
       <>
         <Toaster position="top-center" richColors />
-        <div className="min-h-screen bg-[#F5F5F0] p-6 md:p-10">
+        <div className="min-h-screen bg-[#FBF6E9] p-6 md:p-10">
           <div className="max-w-4xl mx-auto">
             <div className="flex justify-between items-center mb-10">
               <h1 className="text-4xl font-serif">Escolha sua Missão</h1>
-              <button onClick={handleLogout} className="text-[#5A5A40] flex items-center gap-2 hover:underline">
+              <button onClick={handleLogout} className="text-[#9A6F08] flex items-center gap-2 hover:underline">
                 <LogOut size={18} /> Sair
               </button>
             </div>
@@ -2323,10 +2321,10 @@ export default function App() {
     return (
       <>
         <Toaster position="top-center" richColors />
-        <div className="min-h-screen bg-[#F5F5F0] flex items-center justify-center p-6">
+        <div className="min-h-screen bg-[#FBF6E9] flex items-center justify-center p-6">
           <div className="max-w-md w-full bg-white rounded-[32px] p-10 shadow-xl">
-            <h2 className="text-2xl font-serif text-[#1A1A1A] mb-6">Complete seu Perfil</h2>
-            <p className="text-[#5A5A40] mb-8">Precisamos de algumas informações para que você possa participar da adoração.</p>
+            <h2 className="text-2xl font-serif text-[#2A2112] mb-6">Complete seu Perfil</h2>
+            <p className="text-[#9A6F08] mb-8">Precisamos de algumas informações para que você possa participar da adoração.</p>
             <form onSubmit={(e) => {
               e.preventDefault();
               const formData = new FormData(e.currentTarget);
@@ -2347,19 +2345,19 @@ export default function App() {
             }}>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Missão</label>
+                  <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Missão</label>
                   <div className="relative">
                     <input 
                       type="text"
                       placeholder="Buscar missão..."
-                      className="w-full border-b-2 border-[#5A5A40] py-2 mb-2 focus:outline-none focus:border-[#1A1A1A] transition-colors bg-transparent text-sm"
+                      className="w-full border-b-2 border-[#9A6F08] py-2 mb-2 focus:outline-none focus:border-[#2A2112] transition-colors bg-transparent text-sm"
                       value={missionSearch || ''}
                       onChange={(e) => setMissionSearch(e.target.value)}
                     />
                     <select 
                       name="missionId"
                       required={!isAdmin}
-                      className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors bg-transparent"
+                      className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors bg-transparent"
                     >
                       <option value="">Selecione sua missão...</option>
                       {filteredMissions.map(m => (
@@ -2369,31 +2367,31 @@ export default function App() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Nome Completo</label>
+                  <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Nome Completo</label>
                   <input 
                     name="fullName"
                     type="text" 
                     placeholder="Seu nome completo"
                     required
-                    className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                    className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Telefone</label>
+                  <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Telefone</label>
                   <input 
                     name="phone"
                     type="tel" 
                     placeholder="(00) 00000-0000"
                     required
-                    className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                    className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Engajamento</label>
+                  <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Engajamento</label>
                   <select 
                     name="engagement"
                     required
-                    className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors bg-transparent"
+                    className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors bg-transparent"
                     onChange={(e) => {
                       const levelDiv = document.getElementById('formative-level-div');
                       if (levelDiv) {
@@ -2413,10 +2411,10 @@ export default function App() {
                   </select>
                 </div>
                 <div id="formative-level-div" className="hidden">
-                  <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Nível Formativo</label>
+                  <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Nível Formativo</label>
                   <select 
                     name="formativeLevel"
-                    className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors bg-transparent"
+                    className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors bg-transparent"
                   >
                     <option value="">Selecione...</option>
                     <option value="P1">P1</option>
@@ -2431,7 +2429,7 @@ export default function App() {
               <button 
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-[#5A5A40] text-white py-4 rounded-full font-medium hover:bg-[#4A4A30] transition-colors mt-10 disabled:opacity-50"
+                className="w-full bg-[#9A6F08] text-white py-4 rounded-full font-medium hover:bg-[#7F5A05] transition-colors mt-10 disabled:opacity-50"
               >
                 {isSubmitting ? 'Salvando...' : 'Salvar e Continuar'}
               </button>
@@ -2445,18 +2443,21 @@ export default function App() {
   return (
     <>
       <Toaster position="top-center" richColors />
-      <div className="min-h-screen bg-[#F5F5F0] text-[#1A1A1A] font-sans">
+      <div className="min-h-screen bg-[#FBF6E9] text-[#2A2112] font-sans">
       {/* Header */}
-      <header className="bg-white border-b border-[#E5E5E0] sticky top-0 z-50">
+      <header className="bg-white border-b border-[#E9DDBE] sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden p-2 hover:bg-[#F5F5F0] rounded-full transition-colors"
+              className="lg:hidden p-2 hover:bg-[#FBF6E9] rounded-full transition-colors"
             >
               {isMenuOpen ? <X /> : <Menu />}
             </button>
-            <h1 className="text-xl font-serif font-bold tracking-tight">Adoração</h1>
+            <div className="flex items-center gap-3">
+              <img src="/logo.png" alt="Adoração Sh" className="w-10 h-10 rounded-xl" />
+              <h1 className="text-xl font-serif font-bold tracking-tight">Adoração Sh</h1>
+            </div>
           </div>
           
           <div className="flex items-center gap-3">
@@ -2466,11 +2467,11 @@ export default function App() {
             >
               <div className="hidden md:flex flex-col items-end">
                 <span className="text-sm font-medium">{profile?.displayName}</span>
-                <span className="text-[10px] uppercase tracking-widest text-[#5A5A40]">{profile?.role}</span>
+                <span className="text-[10px] uppercase tracking-widest text-[#9A6F08]">{profile?.role}</span>
               </div>
               <img 
-                src={profile?.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.displayName || 'U')}&background=5A5A40&color=fff`} 
-                className="w-10 h-10 rounded-full border-2 border-[#5A5A40] object-cover" 
+                src={profile?.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.displayName || 'U')}&background=9A6F08&color=fff`} 
+                className="w-10 h-10 rounded-full border-2 border-[#9A6F08] object-cover" 
                 alt="Profile" 
               />
             </button>
@@ -2496,7 +2497,7 @@ export default function App() {
         <aside 
           ref={sidebarRef}
           className={cn(
-            "fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E5E5E0] transform transition-transform duration-300 lg:relative lg:translate-x-0 overflow-y-auto flex flex-col h-full",
+            "fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E9DDBE] transform transition-transform duration-300 lg:relative lg:translate-x-0 overflow-y-auto flex flex-col h-full",
             isMenuOpen ? "translate-x-0" : "-translate-x-full"
           )}
         >
@@ -2587,19 +2588,19 @@ export default function App() {
                 <div className="mb-10 flex items-center justify-between">
                   <div>
                     <h2 className="text-3xl font-serif mb-2">Notificações</h2>
-                    <p className="text-[#5A5A40] italic">Acompanhe as novidades e avisos da sua missão.</p>
+                    <p className="text-[#9A6F08] italic">Acompanhe as novidades e avisos da sua missão.</p>
                   </div>
                   {notifications.some(n => !n.read) && (
                     <button 
                       onClick={() => notifications.filter(n => !n.read).forEach(n => markNotificationAsRead(n.id))}
-                      className="text-xs font-bold text-[#5A5A40] underline"
+                      className="text-xs font-bold text-[#9A6F08] underline"
                     >
                       Marcar todas como lidas
                     </button>
                   )}
                 </div>
 
-                <div className="bg-white rounded-[32px] p-8 border border-[#E5E5E0] mb-8">
+                <div className="bg-white rounded-[32px] p-8 border border-[#E9DDBE] mb-8">
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="flex items-center gap-4">
                       <div className={cn(
@@ -2609,8 +2610,8 @@ export default function App() {
                         <Bell size={24} />
                       </div>
                       <div>
-                        <h4 className="font-bold text-[#1A1A1A]">Status das Notificações</h4>
-                        <p className="text-sm text-[#5A5A40] italic">
+                        <h4 className="font-bold text-[#2A2112]">Status das Notificações</h4>
+                        <p className="text-sm text-[#9A6F08] italic">
                           {notificationPermission === 'granted' 
                             ? 'Notificações ativadas no seu navegador.' 
                             : 'Notificações desativadas ou não solicitadas.'}
@@ -2621,7 +2622,7 @@ export default function App() {
                       {notificationPermission !== 'granted' && (
                         <button 
                           onClick={requestNotificationPermission}
-                          className="bg-[#5A5A40] text-white px-6 py-3 rounded-full font-bold hover:bg-[#4A4A30] transition-colors shadow-lg shadow-[#5A5A40]/20 flex items-center justify-center gap-2"
+                          className="bg-[#9A6F08] text-white px-6 py-3 rounded-full font-bold hover:bg-[#7F5A05] transition-colors shadow-lg shadow-[#9A6F08]/20 flex items-center justify-center gap-2"
                         >
                           <CheckCircle2 size={18} /> Ativar no Dispositivo
                         </button>
@@ -2629,7 +2630,7 @@ export default function App() {
                       {deferredPrompt && (
                         <button 
                           onClick={installApp}
-                          className="bg-white text-[#5A5A40] border-2 border-[#5A5A40] px-6 py-3 rounded-full font-bold hover:bg-[#F5F5F0] transition-colors flex items-center justify-center gap-2"
+                          className="bg-white text-[#9A6F08] border-2 border-[#9A6F08] px-6 py-3 rounded-full font-bold hover:bg-[#FBF6E9] transition-colors flex items-center justify-center gap-2"
                         >
                           <Download size={18} /> Instalar Aplicativo
                         </button>
@@ -2638,35 +2639,35 @@ export default function App() {
                   </div>
                   
                   {notificationPermission !== 'granted' && (
-                    <div className="mt-6 p-6 bg-[#F5F5F0] rounded-[24px] space-y-4">
+                    <div className="mt-6 p-6 bg-[#FBF6E9] rounded-[24px] space-y-4">
                       <div className="flex items-start gap-3">
-                        <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center text-[#5A5A40] shrink-0">
+                        <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center text-[#9A6F08] shrink-0">
                           <AlertCircle size={18} />
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-[#5A5A40]">Como ativar as notificações?</p>
-                          <p className="text-xs text-[#5A5A40] opacity-70 mt-1">
+                          <p className="text-sm font-bold text-[#9A6F08]">Como ativar as notificações?</p>
+                          <p className="text-xs text-[#9A6F08] opacity-70 mt-1">
                             Para receber avisos em tempo real sobre seus horários e missões, siga os passos abaixo:
                           </p>
                         </div>
                       </div>
                       
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="bg-white p-4 rounded-2xl border border-[#5A5A40]/10">
-                          <p className="text-xs font-bold text-[#5A5A40] mb-2 flex items-center gap-2">
-                            <span className="w-5 h-5 bg-[#5A5A40] text-white rounded-full flex items-center justify-center text-[10px]">1</span>
+                        <div className="bg-white p-4 rounded-2xl border border-[#9A6F08]/10">
+                          <p className="text-xs font-bold text-[#9A6F08] mb-2 flex items-center gap-2">
+                            <span className="w-5 h-5 bg-[#9A6F08] text-white rounded-full flex items-center justify-center text-[10px]">1</span>
                             No Android / PC
                           </p>
-                          <p className="text-[11px] text-[#5A5A40] leading-relaxed">
+                          <p className="text-[11px] text-[#9A6F08] leading-relaxed">
                             Clique no botão <span className="font-bold">"Ativar no Dispositivo"</span> acima e aceite a permissão que aparecerá no seu navegador.
                           </p>
                         </div>
-                        <div className="bg-white p-4 rounded-2xl border border-[#5A5A40]/10">
-                          <p className="text-xs font-bold text-[#5A5A40] mb-2 flex items-center gap-2">
-                            <span className="w-5 h-5 bg-[#5A5A40] text-white rounded-full flex items-center justify-center text-[10px]">2</span>
+                        <div className="bg-white p-4 rounded-2xl border border-[#9A6F08]/10">
+                          <p className="text-xs font-bold text-[#9A6F08] mb-2 flex items-center gap-2">
+                            <span className="w-5 h-5 bg-[#9A6F08] text-white rounded-full flex items-center justify-center text-[10px]">2</span>
                             No iPhone (iOS)
                           </p>
-                          <p className="text-[11px] text-[#5A5A40] leading-relaxed">
+                          <p className="text-[11px] text-[#9A6F08] leading-relaxed">
                             1. Toque no ícone de <span className="font-bold">Compartilhar</span> (quadrado com seta pra cima).<br/>
                             2. Role para baixo e toque em <span className="font-bold">"Adicionar à Tela de Início"</span>.<br/>
                             3. Abra o app pela tela de início e ative as notificações aqui.
@@ -2678,9 +2679,9 @@ export default function App() {
                 </div>
                 
                 {notifications.length === 0 ? (
-                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E5E5E0]">
-                    <Bell className="w-12 h-12 text-[#5A5A40] mx-auto mb-4 opacity-20" />
-                    <p className="text-[#5A5A40] font-serif italic">Nenhuma notificação por enquanto.</p>
+                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E9DDBE]">
+                    <Bell className="w-12 h-12 text-[#9A6F08] mx-auto mb-4 opacity-20" />
+                    <p className="text-[#9A6F08] font-serif italic">Nenhuma notificação por enquanto.</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -2689,7 +2690,7 @@ export default function App() {
                         key={notification.id}
                         className={cn(
                           "bg-white rounded-3xl p-6 border transition-all flex gap-4 group",
-                          notification.read ? "border-[#E5E5E0] opacity-70" : "border-[#5A5A40] shadow-md"
+                          notification.read ? "border-[#E9DDBE] opacity-70" : "border-[#9A6F08] shadow-md"
                         )}
                       >
                         <div className={cn(
@@ -2701,7 +2702,7 @@ export default function App() {
                         </div>
                         <div className="flex-1">
                           <div className="flex items-start justify-between mb-1">
-                            <h3 className="font-bold text-[#1A1A1A]">{notification.title}</h3>
+                            <h3 className="font-bold text-[#2A2112]">{notification.title}</h3>
                             <span className="text-[10px] text-gray-400 font-medium">
                               {format(toJSDate(notification.createdAt) || new Date(), "d 'de' MMM, HH:mm", { locale: ptBR })}
                             </span>
@@ -2712,7 +2713,7 @@ export default function App() {
                               {!notification.read && (
                                 <button 
                                   onClick={() => markNotificationAsRead(notification.id)}
-                                  className="text-xs font-bold text-[#5A5A40] hover:underline"
+                                  className="text-xs font-bold text-[#9A6F08] hover:underline"
                                 >
                                   Marcar como lida
                                 </button>
@@ -2730,7 +2731,7 @@ export default function App() {
                                       }
                                     }
                                   }}
-                                  className="text-xs font-bold text-[#5A5A40] flex items-center gap-1 hover:underline"
+                                  className="text-xs font-bold text-[#9A6F08] flex items-center gap-1 hover:underline"
                                 >
                                   Ver detalhes <ChevronRight size={12} />
                                 </button>
@@ -2760,7 +2761,7 @@ export default function App() {
                 exit={{ opacity: 0, x: -20 }}
                 className="max-w-2xl mx-auto w-full"
               >
-                <div className="bg-white rounded-[32px] sm:rounded-[40px] p-6 sm:p-12 border border-[#E5E5E0] shadow-sm">
+                <div className="bg-white rounded-[32px] sm:rounded-[40px] p-6 sm:p-12 border border-[#E9DDBE] shadow-sm">
                   <div className="flex flex-col items-center mb-10">
                     <div className="relative group">
                       <div 
@@ -2768,8 +2769,8 @@ export default function App() {
                         onClick={() => document.getElementById('profile-upload')?.click()}
                       >
                         <img 
-                          src={profile?.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.displayName || 'U')}&background=5A5A40&color=fff`} 
-                          className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-[#5A5A40] shadow-lg mb-4 object-cover" 
+                          src={profile?.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.displayName || 'U')}&background=9A6F08&color=fff`} 
+                          className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-[#9A6F08] shadow-lg mb-4 object-cover" 
                           alt="Profile" 
                         />
                         <div className="absolute inset-0 bg-black/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -2778,7 +2779,7 @@ export default function App() {
                       </div>
                       <label 
                         htmlFor="profile-upload"
-                        className="absolute bottom-4 right-0 cursor-pointer bg-[#5A5A40] p-2 rounded-full hover:bg-[#4A4A30] transition-all shadow-lg border-2 border-white" 
+                        className="absolute bottom-4 right-0 cursor-pointer bg-[#9A6F08] p-2 rounded-full hover:bg-[#7F5A05] transition-all shadow-lg border-2 border-white" 
                         title="Alterar foto"
                       >
                         <Upload size={16} className="text-white" />
@@ -2807,7 +2808,7 @@ export default function App() {
                       />
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-serif font-bold text-center">{profile?.displayName}</h2>
-                    <p className="text-[#5A5A40] uppercase tracking-widest text-[10px] sm:text-xs font-bold mt-2">{profile?.role}</p>
+                    <p className="text-[#9A6F08] uppercase tracking-widest text-[10px] sm:text-xs font-bold mt-2">{profile?.role}</p>
                   </div>
 
                   <form onSubmit={async (e) => {
@@ -2827,12 +2828,12 @@ export default function App() {
                     });
                   }} className="space-y-8">
                     <div>
-                      <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">Missão</label>
+                      <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">Missão</label>
                       <div className="relative">
                         <input 
                           type="text"
                           placeholder="Buscar missão..."
-                          className="w-full border-b-2 border-[#5A5A40] py-2 mb-2 focus:outline-none focus:border-[#1A1A1A] transition-colors bg-transparent text-sm"
+                          className="w-full border-b-2 border-[#9A6F08] py-2 mb-2 focus:outline-none focus:border-[#2A2112] transition-colors bg-transparent text-sm"
                           value={missionSearch || ''}
                           onChange={(e) => setMissionSearch(e.target.value)}
                         />
@@ -2840,7 +2841,7 @@ export default function App() {
                           name="missionId"
                           defaultValue={profile?.missionId}
                           required
-                          className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors text-lg bg-transparent"
+                          className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors text-lg bg-transparent"
                         >
                           <option value="">Selecione sua missão...</option>
                           {filteredMissions.map(m => (
@@ -2850,35 +2851,35 @@ export default function App() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">Nome de Exibição</label>
+                      <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">Nome de Exibição</label>
                       <input 
                         name="displayName"
                         type="text" 
                         defaultValue={profile?.displayName}
                         required
-                        className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors text-lg"
+                        className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors text-lg"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">Telefone</label>
+                      <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">Telefone</label>
                       <input 
                         name="phone"
                         type="tel" 
                         defaultValue={profile?.phone}
                         placeholder="(00) 00000-0000"
                         required
-                        className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors text-lg"
+                        className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors text-lg"
                       />
                     </div>
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">Engajamento</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">Engajamento</label>
                         <select 
                           name="engagement"
                           defaultValue={profile?.engagement}
                           required
-                          className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors text-lg bg-transparent"
+                          className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors text-lg bg-transparent"
                           onChange={(e) => {
                             const levelDiv = document.getElementById('profile-formative-level-div');
                             if (levelDiv) {
@@ -2897,11 +2898,11 @@ export default function App() {
                         </select>
                       </div>
                       <div id="profile-formative-level-div" className={cn((profile?.engagement === 'Cal' || profile?.engagement === 'CV') ? "" : "hidden")}>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">Nível Formativo</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">Nível Formativo</label>
                         <select 
                           name="formativeLevel"
                           defaultValue={profile?.formativeLevel || ''}
-                          className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors text-lg bg-transparent"
+                          className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors text-lg bg-transparent"
                         >
                           <option value="">Selecione...</option>
                           <option value="P1">P1</option>
@@ -2915,7 +2916,7 @@ export default function App() {
                     </div>
 
                     <div>
-                      <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">E-mail</label>
+                      <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">E-mail</label>
                       <input 
                         type="email" 
                         value={profile?.email || ''}
@@ -2926,45 +2927,45 @@ export default function App() {
                     </div>
 
                     <div className="pt-6">
-                      <button className="w-full bg-[#5A5A40] text-white py-4 rounded-full font-bold hover:bg-[#4A4A30] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                      <button className="w-full bg-[#9A6F08] text-white py-4 rounded-full font-bold hover:bg-[#7F5A05] shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
                         <CheckCircle2 size={20} />
                         Salvar Alterações
                       </button>
                     </div>
                   </form>
 
-                  <div className="pt-10 border-t border-[#E5E5E0] mt-10">
+                  <div className="pt-10 border-t border-[#E9DDBE] mt-10">
                     <h3 className="text-xl font-serif font-bold mb-6">Alterar Senha</h3>
                     <form onSubmit={handleUpdatePassword} className="space-y-6">
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">Nova Senha</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">Nova Senha</label>
                         <div className="relative">
                           <input 
                             type="password" 
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
                             placeholder="Mínimo 6 caracteres"
-                            className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors text-lg"
+                            className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors text-lg"
                           />
-                          <Lock size={18} className="absolute right-0 top-1/2 -translate-y-1/2 text-[#5A5A40] opacity-50" />
+                          <Lock size={18} className="absolute right-0 top-1/2 -translate-y-1/2 text-[#9A6F08] opacity-50" />
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">Confirmar Nova Senha</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">Confirmar Nova Senha</label>
                         <div className="relative">
                           <input 
                             type="password" 
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
-                            className="w-full border-b-2 border-[#5A5A40] py-3 focus:outline-none focus:border-[#1A1A1A] transition-colors text-lg"
+                            className="w-full border-b-2 border-[#9A6F08] py-3 focus:outline-none focus:border-[#2A2112] transition-colors text-lg"
                           />
-                          <Lock size={18} className="absolute right-0 top-1/2 -translate-y-1/2 text-[#5A5A40] opacity-50" />
+                          <Lock size={18} className="absolute right-0 top-1/2 -translate-y-1/2 text-[#9A6F08] opacity-50" />
                         </div>
                       </div>
                       <button 
                         type="submit"
                         disabled={isUpdatingPassword}
-                        className="w-full bg-[#1A1A1A] text-white py-4 rounded-full font-bold hover:bg-black transition-all shadow-lg text-lg flex items-center justify-center gap-2"
+                        className="w-full bg-[#2A2112] text-white py-4 rounded-full font-bold hover:bg-black transition-all shadow-lg text-lg flex items-center justify-center gap-2"
                       >
                         {isUpdatingPassword ? 'Alterando...' : 'Alterar Senha'}
                       </button>
@@ -2996,11 +2997,11 @@ export default function App() {
                         .filter(slot => isAdmin || missions.find(m => m.id === (slot as any).missionId)?.responsibleIds?.includes(user?.id || ''))
                         .map(slot => (
                         <div key={slot.id} className="bg-white border border-red-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all">
-                          <h4 className="font-bold text-[#5A5A40] text-sm">{slot.name || 'Adoração'}</h4>
-                          <p className="text-[#5A5A40] text-[10px] uppercase tracking-widest font-bold opacity-60 mt-1">
+                          <h4 className="font-bold text-[#9A6F08] text-sm">{slot.name || 'Adoração'}</h4>
+                          <p className="text-[#9A6F08] text-[10px] uppercase tracking-widest font-bold opacity-60 mt-1">
                             {format(toJSDate(slot.startTime), "HH:mm 'de' EEEE", { locale: ptBR })}
                           </p>
-                          <p className="text-[#5A5A40] text-[10px] mt-2 italic">
+                          <p className="text-[#9A6F08] text-[10px] mt-2 italic">
                             Missão: {missions.find(m => m.id === (slot as any).missionId)?.name}
                           </p>
                           <button 
@@ -3022,13 +3023,13 @@ export default function App() {
                 )}
 
                 {!isAdmin ? (
-                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E5E5E0]">
-                    <Shield className="w-12 h-12 text-[#5A5A40] mx-auto mb-4 opacity-20" />
+                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E9DDBE]">
+                    <Shield className="w-12 h-12 text-[#9A6F08] mx-auto mb-4 opacity-20" />
                     <h2 className="text-2xl font-serif mb-4">Acesso Restrito</h2>
-                    <p className="text-[#5A5A40] font-serif italic mb-8">Você só tem acesso à escala da sua missão selecionada.</p>
+                    <p className="text-[#9A6F08] font-serif italic mb-8">Você só tem acesso à escala da sua missão selecionada.</p>
                     <button 
                       onClick={() => setView('schedule')}
-                      className="bg-[#5A5A40] text-white px-8 py-3 rounded-full font-medium hover:bg-[#4A4A30] transition-colors"
+                      className="bg-[#9A6F08] text-white px-8 py-3 rounded-full font-medium hover:bg-[#7F5A05] transition-colors"
                     >
                       Voltar para Escala
                     </button>
@@ -3044,7 +3045,7 @@ export default function App() {
                             setNewMissionData({ name: '', description: '' });
                             setIsMissionModalOpen(true);
                           }}
-                          className="bg-[#5A5A40] text-white px-6 py-3 rounded-full flex items-center gap-2 hover:bg-[#4A4A30] transition-colors shadow-lg shadow-[#5A5A40]/20"
+                          className="bg-[#9A6F08] text-white px-6 py-3 rounded-full flex items-center gap-2 hover:bg-[#7F5A05] transition-colors shadow-lg shadow-[#9A6F08]/20"
                         >
                           <Plus size={20} /> Nova Missão
                         </button>
@@ -3052,9 +3053,9 @@ export default function App() {
                     </div>
                     
                     {missions.length === 0 ? (
-                      <div className="bg-white rounded-[32px] p-12 text-center border border-[#E5E5E0]">
-                        <Users className="w-12 h-12 text-[#5A5A40] mx-auto mb-4 opacity-20" />
-                        <p className="text-[#5A5A40] font-serif italic">Você ainda não faz parte de nenhuma missão.</p>
+                      <div className="bg-white rounded-[32px] p-12 text-center border border-[#E9DDBE]">
+                        <Users className="w-12 h-12 text-[#9A6F08] mx-auto mb-4 opacity-20" />
+                        <p className="text-[#9A6F08] font-serif italic">Você ainda não faz parte de nenhuma missão.</p>
                       </div>
                     ) : (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -3111,16 +3112,16 @@ export default function App() {
               >
                 <div className="mb-10">
                   <h2 className="text-3xl font-serif mb-2">Meus Horários</h2>
-                  <p className="text-[#5A5A40] italic">Todos os horários que você se engajou em todas as missões.</p>
+                  <p className="text-[#9A6F08] italic">Todos os horários que você se engajou em todas as missões.</p>
                 </div>
                 
                 {mySlots.length === 0 ? (
-                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E5E5E0]">
-                    <Clock className="w-12 h-12 text-[#5A5A40] mx-auto mb-4 opacity-20" />
-                    <p className="text-[#5A5A40] font-serif italic">Você ainda não se engajou em nenhum horário.</p>
+                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E9DDBE]">
+                    <Clock className="w-12 h-12 text-[#9A6F08] mx-auto mb-4 opacity-20" />
+                    <p className="text-[#9A6F08] font-serif italic">Você ainda não se engajou em nenhum horário.</p>
                     <button 
                       onClick={() => setView('schedule')}
-                      className="mt-6 bg-[#5A5A40] text-white px-8 py-3 rounded-full font-medium hover:bg-[#4A4A30] transition-colors"
+                      className="mt-6 bg-[#9A6F08] text-white px-8 py-3 rounded-full font-medium hover:bg-[#7F5A05] transition-colors"
                     >
                       Ver Horários Disponíveis
                     </button>
@@ -3130,7 +3131,7 @@ export default function App() {
                     {/* Upcoming Slots */}
                     {mySlots.filter(s => toJSDate(s.startTime) >= currentTime).length > 0 && (
                       <div className="space-y-4">
-                        <h3 className="text-lg font-serif font-bold text-[#5A5A40]">Próximos Horários</h3>
+                        <h3 className="text-lg font-serif font-bold text-[#9A6F08]">Próximos Horários</h3>
                         <div className="grid grid-cols-1 gap-4">
                           {mySlots.filter(s => toJSDate(s.startTime) >= currentTime).map(slot => (
                             <SlotCard 
@@ -3198,10 +3199,10 @@ export default function App() {
                     {mySlots.filter(s => toJSDate(s.startTime) < currentTime).length > 0 && (
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-lg font-serif font-bold text-[#5A5A40] opacity-60">Histórico</h3>
+                          <h3 className="text-lg font-serif font-bold text-[#9A6F08] opacity-60">Histórico</h3>
                           <button 
                             onClick={() => setShowHistory(!showHistory)}
-                            className="text-xs font-bold text-[#5A5A40] underline"
+                            className="text-xs font-bold text-[#9A6F08] underline"
                           >
                             {showHistory ? 'Ocultar' : 'Ver Tudo'}
                           </button>
@@ -3284,13 +3285,13 @@ export default function App() {
               >
                 <div className="mb-10">
                   <h2 className="text-3xl font-serif mb-2">Todas as Adorações</h2>
-                  <p className="text-[#5A5A40] italic">Visão global de todas as missões e seus grupos de adoração.</p>
+                  <p className="text-[#9A6F08] italic">Visão global de todas as missões e seus grupos de adoração.</p>
                 </div>
                 
                 {missions.length === 0 ? (
-                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E5E5E0]">
-                    <Clock className="w-12 h-12 text-[#5A5A40] mx-auto mb-4 opacity-20" />
-                    <p className="text-[#5A5A40] font-serif italic">Nenhuma missão encontrada.</p>
+                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E9DDBE]">
+                    <Clock className="w-12 h-12 text-[#9A6F08] mx-auto mb-4 opacity-20" />
+                    <p className="text-[#9A6F08] font-serif italic">Nenhuma missão encontrada.</p>
                   </div>
                 ) : (
                   <div className="space-y-10">
@@ -3300,9 +3301,9 @@ export default function App() {
                       
                       return (
                         <div key={mission.id} className="space-y-4">
-                          <h3 className="text-xl font-serif font-bold border-b border-[#E5E5E0] pb-2">{mission.name}</h3>
+                          <h3 className="text-xl font-serif font-bold border-b border-[#E9DDBE] pb-2">{mission.name}</h3>
                           {adorationGroups.length === 0 ? (
-                            <p className="text-[#5A5A40] text-sm italic opacity-60">Nenhuma adoração cadastrada nesta missão.</p>
+                            <p className="text-[#9A6F08] text-sm italic opacity-60">Nenhuma adoração cadastrada nesta missão.</p>
                           ) : (
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                               {adorationGroups.map(name => (
@@ -3313,10 +3314,10 @@ export default function App() {
                                     setSelectedAdorationName(name);
                                     setView('schedule');
                                   }}
-                                  className="bg-white rounded-3xl p-6 border border-[#E5E5E0] shadow-sm hover:shadow-md transition-all text-left"
+                                  className="bg-white rounded-3xl p-6 border border-[#E9DDBE] shadow-sm hover:shadow-md transition-all text-left"
                                 >
-                                  <h4 className="text-lg font-serif font-bold text-[#5A5A40]">{name}</h4>
-                                  <p className="text-[#5A5A40] text-xs uppercase tracking-widest font-bold opacity-60 mt-1">
+                                  <h4 className="text-lg font-serif font-bold text-[#9A6F08]">{name}</h4>
+                                  <p className="text-[#9A6F08] text-xs uppercase tracking-widest font-bold opacity-60 mt-1">
                                     {missionSlots.filter(s => (s.name || 'Adoração Sem Nome') === name).length} Horários
                                   </p>
                                 </button>
@@ -3339,13 +3340,13 @@ export default function App() {
                 exit={{ opacity: 0, x: -20 }}
               >
                 {!selectedMission ? (
-                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E5E5E0]">
-                    <Clock className="w-12 h-12 text-[#5A5A40] mx-auto mb-4 opacity-20" />
+                  <div className="bg-white rounded-[32px] p-12 text-center border border-[#E9DDBE]">
+                    <Clock className="w-12 h-12 text-[#9A6F08] mx-auto mb-4 opacity-20" />
                     <h2 className="text-2xl font-serif mb-4">Nenhuma Missão Selecionada</h2>
-                    <p className="text-[#5A5A40] font-serif italic mb-8">Selecione uma missão para visualizar a escala de horários.</p>
+                    <p className="text-[#9A6F08] font-serif italic mb-8">Selecione uma missão para visualizar a escala de horários.</p>
                     <button 
                       onClick={() => setView('missions')}
-                      className="bg-[#5A5A40] text-white px-8 py-3 rounded-full font-medium hover:bg-[#4A4A30] transition-colors"
+                      className="bg-[#9A6F08] text-white px-8 py-3 rounded-full font-medium hover:bg-[#7F5A05] transition-colors"
                     >
                       Ver Minhas Missões
                     </button>
@@ -3362,24 +3363,24 @@ export default function App() {
                         </button>
                         <div className="flex-1">
                           <h2 className="text-2xl sm:text-3xl font-serif">{selectedMission.name}</h2>
-                          <p className="text-[#5A5A40] text-sm italic">{selectedMission.description}</p>
+                          <p className="text-[#9A6F08] text-sm italic">{selectedMission.description}</p>
                         </div>
                       </div>
                       <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                         <div className="relative flex-1 sm:w-72">
-                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5A5A40] opacity-40" size={16} />
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9A6F08] opacity-40" size={16} />
                           <input 
                             type="text"
                             placeholder="Pesquisar por dia (ex: segunda) ou hora..."
                             value={slotSearch || ''}
                             onChange={(e) => setSlotSearch(e.target.value)}
-                            className="w-full bg-white border border-[#E5E5E0] rounded-full py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#5A5A40]/20 transition-all shadow-sm"
+                            className="w-full bg-white border border-[#E9DDBE] rounded-full py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#9A6F08]/20 transition-all shadow-sm"
                           />
                         </div>
                         <div className="flex gap-2">
                           <button 
                             onClick={() => handleShare()}
-                            className="flex-1 sm:flex-none px-4 py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 border-2 border-[#5A5A40] text-[#5A5A40] hover:bg-[#5A5A40]/5 transition-all"
+                            className="flex-1 sm:flex-none px-4 py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 border-2 border-[#9A6F08] text-[#9A6F08] hover:bg-[#9A6F08]/5 transition-all"
                             title="Compartilhar Escala"
                           >
                             <Share2 size={16} /> <span className="hidden sm:inline">Compartilhar</span>
@@ -3388,8 +3389,8 @@ export default function App() {
                             onClick={() => setShowHistory(!showHistory)}
                             className={`flex-1 sm:flex-none px-4 py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 border-2 transition-all ${
                               showHistory 
-                                ? 'bg-[#5A5A40] text-white border-[#5A5A40]' 
-                                : 'bg-transparent text-[#5A5A40] border-[#5A5A40] hover:bg-[#5A5A40]/5'
+                                ? 'bg-[#9A6F08] text-white border-[#9A6F08]' 
+                                : 'bg-transparent text-[#9A6F08] border-[#9A6F08] hover:bg-[#9A6F08]/5'
                             }`}
                           >
                             <Clock size={16} /> <span className="hidden sm:inline">{showHistory ? 'Ocultar Histórico' : 'Ver Histórico'}</span>
@@ -3416,7 +3417,7 @@ export default function App() {
                                 });
                                 setIsSlotModalOpen(true);
                               }}
-                              className="flex-1 sm:flex-none bg-[#5A5A40] text-white px-4 py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#5A5A40]/20 hover:bg-[#4A4A30] transition-all"
+                              className="flex-1 sm:flex-none bg-[#9A6F08] text-white px-4 py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#9A6F08]/20 hover:bg-[#7F5A05] transition-all"
                             >
                               <Plus size={16} /> <span className="hidden sm:inline">Nova Adoração</span><span className="sm:hidden">Nova</span>
                             </button>
@@ -3437,9 +3438,9 @@ export default function App() {
 
                     <div className="space-y-6">
                       {slots.length === 0 ? (
-                        <div className="bg-white rounded-[32px] p-12 text-center border border-[#E5E5E0]">
-                          <Clock className="w-12 h-12 text-[#5A5A40] mx-auto mb-4 opacity-20" />
-                          <p className="text-[#5A5A40] font-serif italic">Nenhum horário disponível para esta missão.</p>
+                        <div className="bg-white rounded-[32px] p-12 text-center border border-[#E9DDBE]">
+                          <Clock className="w-12 h-12 text-[#9A6F08] mx-auto mb-4 opacity-20" />
+                          <p className="text-[#9A6F08] font-serif italic">Nenhum horário disponível para esta missão.</p>
                         </div>
                       ) : !selectedAdorationName ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -3457,15 +3458,15 @@ export default function App() {
                               <div key={name} className="relative">
                                 <button
                                   onClick={() => setSelectedAdorationName(name)}
-                                  className="w-full bg-white rounded-3xl p-6 border border-[#E5E5E0] shadow-sm hover:shadow-md transition-all text-left flex flex-col gap-2 pr-24"
+                                  className="w-full bg-white rounded-3xl p-6 border border-[#E9DDBE] shadow-sm hover:shadow-md transition-all text-left flex flex-col gap-2 pr-24"
                                 >
                                   <div className="flex items-center justify-between">
-                                    <h3 className="text-lg font-serif font-bold text-[#5A5A40]">{name}</h3>
+                                    <h3 className="text-lg font-serif font-bold text-[#9A6F08]">{name}</h3>
                                   </div>
-                                  <p className="text-[#5A5A40] text-xs uppercase tracking-widest font-bold opacity-60">
+                                  <p className="text-[#9A6F08] text-xs uppercase tracking-widest font-bold opacity-60">
                                     {groupSlots.length} Horários
                                   </p>
-                                  <div className="flex items-center gap-1 text-[#5A5A40] text-[10px] font-bold mt-1">
+                                  <div className="flex items-center gap-1 text-[#9A6F08] text-[10px] font-bold mt-1">
                                     <span>Ver detalhes</span>
                                     <ChevronRight size={12} />
                                   </div>
@@ -3502,7 +3503,7 @@ export default function App() {
                                       
                                       setIsGroupEditModalOpen(true);
                                     }}
-                                    className="p-3 bg-[#F5F5F0] rounded-2xl text-[#5A5A40] hover:bg-amber-100 hover:text-amber-700 transition-colors shadow-sm"
+                                    className="p-3 bg-[#FBF6E9] rounded-2xl text-[#9A6F08] hover:bg-amber-100 hover:text-amber-700 transition-colors shadow-sm"
                                     title="Renomear Adoração"
                                   >
                                     <Edit size={16} />
@@ -3515,7 +3516,7 @@ export default function App() {
                                         setIsDeleteConfirmOpen(true);
                                       }
                                     }}
-                                    className="p-3 bg-[#F5F5F0] rounded-2xl text-red-400 hover:bg-red-100 hover:text-red-700 transition-colors shadow-sm"
+                                    className="p-3 bg-[#FBF6E9] rounded-2xl text-red-400 hover:bg-red-100 hover:text-red-700 transition-colors shadow-sm"
                                     title="Excluir Adoração"
                                   >
                                     <Trash2 size={16} />
@@ -3541,42 +3542,42 @@ export default function App() {
                                   <div className="flex items-center gap-4">
                                     <button 
                                       onClick={() => setSelectedAdorationName(null)}
-                                      className="p-2 hover:bg-white rounded-full transition-colors flex items-center gap-2 text-[#5A5A40] font-bold text-sm"
+                                      className="p-2 hover:bg-white rounded-full transition-colors flex items-center gap-2 text-[#9A6F08] font-bold text-sm"
                                     >
                                       <ChevronLeft size={16} /> <span className="hidden sm:inline">Voltar</span>
                                     </button>
                                     <div className="flex-1">
-                                      <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#5A5A40]">{selectedAdorationName}</h3>
-                                      <p className="text-[#5A5A40] text-sm italic">Escala de horários</p>
+                                      <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#9A6F08]">{selectedAdorationName}</h3>
+                                      <p className="text-[#9A6F08] text-sm italic">Escala de horários</p>
                                     </div>
                                   </div>
                                   <div className="flex flex-wrap gap-3 items-center">
                                     <div className="relative flex-1 min-w-[150px]">
-                                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5A5A40] opacity-40" size={14} />
+                                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9A6F08] opacity-40" size={14} />
                                       <input 
                                         type="text" 
                                         placeholder="Buscar por dia ou hora..."
-                                        className="w-full pl-9 pr-4 py-2 bg-[#F5F5F0] rounded-full text-xs focus:outline-none focus:ring-2 focus:ring-[#5A5A40]/20"
+                                        className="w-full pl-9 pr-4 py-2 bg-[#FBF6E9] rounded-full text-xs focus:outline-none focus:ring-2 focus:ring-[#9A6F08]/20"
                                         value={slotSearch || ''}
                                         onChange={(e) => setSlotSearch(e.target.value)}
                                       />
                                     </div>
                                     <input 
                                       type="date" 
-                                      className="px-4 py-2 bg-[#F5F5F0] rounded-full text-xs focus:outline-none focus:ring-2 focus:ring-[#5A5A40]/20 text-[#5A5A40]"
+                                      className="px-4 py-2 bg-[#FBF6E9] rounded-full text-xs focus:outline-none focus:ring-2 focus:ring-[#9A6F08]/20 text-[#9A6F08]"
                                       value={searchDay || ''}
                                       onChange={(e) => setSearchDay(e.target.value)}
                                     />
                                     <input 
                                       type="time" 
-                                      className="px-4 py-2 bg-[#F5F5F0] rounded-full text-xs focus:outline-none focus:ring-2 focus:ring-[#5A5A40]/20 text-[#5A5A40]"
+                                      className="px-4 py-2 bg-[#FBF6E9] rounded-full text-xs focus:outline-none focus:ring-2 focus:ring-[#9A6F08]/20 text-[#9A6F08]"
                                       value={searchTime || ''}
                                       onChange={(e) => setSearchTime(e.target.value)}
                                     />
                                     {(slotSearch || searchDay || searchTime) && (
                                       <button 
                                         onClick={() => { setSlotSearch(''); setSearchDay(''); setSearchTime(''); }}
-                                        className="text-[10px] font-bold text-[#5A5A40] underline"
+                                        className="text-[10px] font-bold text-[#9A6F08] underline"
                                       >
                                         Limpar
                                       </button>
@@ -3626,10 +3627,10 @@ export default function App() {
                           ).sort(([a], [b]) => a.localeCompare(b)).map(([date, daySlots]) => (
                             <div key={date} className="space-y-2">
                               <div className="flex items-center gap-4">
-                                <h3 className="text-sm font-serif font-bold capitalize text-[#5A5A40] opacity-70">
+                                <h3 className="text-sm font-serif font-bold capitalize text-[#9A6F08] opacity-70">
                                   {format(parseISO(date), "EEEE, d 'de' MMMM", { locale: ptBR })}
                                 </h3>
-                                <div className="flex-1 h-px bg-[#E5E5E0]" />
+                                <div className="flex-1 h-px bg-[#E9DDBE]" />
                               </div>
                               <div className="grid grid-cols-1 gap-1.5">
                                 {(daySlots as ScheduleSlot[]).sort((a, b) => a.startTime.seconds - b.startTime.seconds).map(slot => (
@@ -3718,11 +3719,11 @@ export default function App() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {vacantSlotsNext6h.map(slot => (
                         <div key={slot.id} className="bg-white border border-red-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all text-left">
-                          <h4 className="font-bold text-[#5A5A40] text-sm">{slot.name || 'Adoração'}</h4>
-                          <p className="text-[#5A5A40] text-[10px] uppercase tracking-widest font-bold opacity-60 mt-1">
+                          <h4 className="font-bold text-[#9A6F08] text-sm">{slot.name || 'Adoração'}</h4>
+                          <p className="text-[#9A6F08] text-[10px] uppercase tracking-widest font-bold opacity-60 mt-1">
                             {format(toJSDate(slot.startTime), "HH:mm 'de' EEEE", { locale: ptBR })}
                           </p>
-                          <p className="text-[#5A5A40] text-[10px] mt-2 italic">
+                          <p className="text-[#9A6F08] text-[10px] mt-2 italic">
                             Missão: {missions.find(m => m.id === (slot as any).missionId)?.name}
                           </p>
                           <button 
@@ -3752,7 +3753,7 @@ export default function App() {
                       setNewMissionData({ name: '', description: '' });
                       setIsMissionModalOpen(true);
                     }}
-                    className="w-full sm:w-auto bg-[#5A5A40] text-white px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#4A4A30] transition-colors"
+                    className="w-full sm:w-auto bg-[#9A6F08] text-white px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-[#7F5A05] transition-colors"
                   >
                     <Plus size={20} /> Nova Missão
                   </button>
@@ -3761,16 +3762,16 @@ export default function App() {
 
                 <div className="space-y-6">
                   {missions.map(mission => (
-                    <div key={mission.id} className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 border border-[#E5E5E0] shadow-sm">
+                    <div key={mission.id} className="bg-white rounded-[24px] sm:rounded-[32px] p-6 sm:p-8 border border-[#E9DDBE] shadow-sm">
                       <div className="flex flex-col sm:flex-row justify-between items-start gap-6 mb-6">
                         <div className="flex-1">
                           <h3 className="text-xl font-serif font-bold">{mission.name}</h3>
-                          <p className="text-[#5A5A40] text-sm">{mission.description}</p>
+                          <p className="text-[#9A6F08] text-sm">{mission.description}</p>
                           <div className="mt-4 flex flex-wrap gap-2">
                             {mission.responsibleIds?.map(rid => {
                               const r = allUsers.find(u => u.uid === rid);
                               return (
-                                <span key={rid} className="bg-[#F5F5F0] text-[#5A5A40] px-3 py-1 rounded-full text-[10px] sm:text-xs font-medium flex items-center gap-2">
+                                <span key={rid} className="bg-[#FBF6E9] text-[#9A6F08] px-3 py-1 rounded-full text-[10px] sm:text-xs font-medium flex items-center gap-2">
                                   {r?.displayName || 'Carregando...'}
                                   <button 
                                     onClick={() => removeResponsible(mission.id, rid)}
@@ -3787,7 +3788,7 @@ export default function App() {
                         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                           <select 
                             onChange={(e) => nominateResponsible(mission.id, e.target.value)}
-                            className="flex-1 sm:flex-none bg-[#F5F5F0] text-[#5A5A40] text-xs px-3 py-2 rounded-full border-none focus:ring-0"
+                            className="flex-1 sm:flex-none bg-[#FBF6E9] text-[#9A6F08] text-xs px-3 py-2 rounded-full border-none focus:ring-0"
                             defaultValue=""
                           >
                             <option value="" disabled>Nomear Responsável</option>
@@ -3802,7 +3803,7 @@ export default function App() {
                                 setNewMissionData({ name: mission.name, description: mission.description });
                                 setIsMissionModalOpen(true);
                               }}
-                              className="p-2 text-[#5A5A40] hover:bg-[#F5F5F0] rounded-full transition-colors"
+                              className="p-2 text-[#9A6F08] hover:bg-[#FBF6E9] rounded-full transition-colors"
                               title="Editar Missão"
                             >
                               <Edit size={20} />
@@ -3828,7 +3829,7 @@ export default function App() {
                                 });
                                 setIsSlotModalOpen(true);
                               }}
-                              className="p-2 text-[#5A5A40] hover:bg-[#F5F5F0] rounded-full transition-colors"
+                              className="p-2 text-[#9A6F08] hover:bg-[#FBF6E9] rounded-full transition-colors"
                               title="Nova Adoração"
                             >
                               <Plus size={20} />
@@ -3859,36 +3860,36 @@ export default function App() {
                 <div className="flex items-center justify-between mb-10">
                   <div>
                     <h2 className="text-3xl font-serif">Acolhimento de Membros</h2>
-                    <p className="text-[#5A5A40] text-sm italic">{selectedMission.name}</p>
+                    <p className="text-[#9A6F08] text-sm italic">{selectedMission.name}</p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
                   {missionMembers.length === 0 ? (
-                    <div className="bg-white rounded-[32px] p-12 text-center border border-[#E5E5E0]">
-                      <Users className="w-12 h-12 text-[#5A5A40] mx-auto mb-4 opacity-20" />
-                      <p className="text-[#5A5A40] font-serif italic">Nenhum membro inscrito nesta missão ainda.</p>
+                    <div className="bg-white rounded-[32px] p-12 text-center border border-[#E9DDBE]">
+                      <Users className="w-12 h-12 text-[#9A6F08] mx-auto mb-4 opacity-20" />
+                      <p className="text-[#9A6F08] font-serif italic">Nenhum membro inscrito nesta missão ainda.</p>
                     </div>
                   ) : (
                     missionMembers.map(member => (
-                      <div key={member.uid} className="bg-white rounded-2xl p-6 border border-[#E5E5E0] shadow-sm flex items-center justify-between">
+                      <div key={member.uid} className="bg-white rounded-2xl p-6 border border-[#E9DDBE] shadow-sm flex items-center justify-between">
                         <div className="flex items-center gap-4">
                           <img 
-                            src={member.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.displayName || 'U')}&background=5A5A40&color=fff`} 
-                            className="w-12 h-12 rounded-full border-2 border-[#5A5A40] object-cover" 
+                            src={member.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.displayName || 'U')}&background=9A6F08&color=fff`} 
+                            className="w-12 h-12 rounded-full border-2 border-[#9A6F08] object-cover" 
                             alt={member.displayName} 
                           />
                           <div>
                             <h4 className="font-bold">{member.displayName}</h4>
-                            <p className="text-[#5A5A40] text-sm">{member.email}</p>
-                            <p className="text-[#5A5A40] text-xs font-mono">{member.phone}</p>
+                            <p className="text-[#9A6F08] text-sm">{member.email}</p>
+                            <p className="text-[#9A6F08] text-xs font-mono">{member.phone}</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
                           {member.status === 'pending' ? (
                             <button 
                               onClick={() => approveMember(member.uid)}
-                              className="bg-[#5A5A40] text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-[#4A4A30] transition-all flex items-center gap-2"
+                              className="bg-[#9A6F08] text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-[#7F5A05] transition-all flex items-center gap-2"
                             >
                               <CheckCircle2 size={16} /> Acolher
                             </button>
@@ -3928,20 +3929,20 @@ export default function App() {
               <h3 className="text-2xl font-serif mb-6">{editingMissionId ? 'Editar Missão' : 'Nova Missão'}</h3>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Nome</label>
+                  <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Nome</label>
                   <input 
                     value={newMissionData.name || ''}
                     onChange={e => setNewMissionData(prev => ({ ...prev, name: e.target.value }))}
-                    className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                    className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                     placeholder="Ex: Adoração Perpétua"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Descrição</label>
+                  <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Descrição</label>
                   <textarea 
                     value={newMissionData.description || ''}
                     onChange={e => setNewMissionData(prev => ({ ...prev, description: e.target.value }))}
-                    className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors resize-none"
+                    className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors resize-none"
                     placeholder="Breve descrição da missão..."
                     rows={3}
                   />
@@ -3949,7 +3950,7 @@ export default function App() {
                 <div className="flex gap-4 pt-4">
                   <button 
                     onClick={() => setIsMissionModalOpen(false)}
-                    className="flex-1 py-3 rounded-full border-2 border-[#5A5A40] text-[#5A5A40] font-medium hover:bg-[#F5F5F0] transition-colors"
+                    className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
                   >
                     Cancelar
                   </button>
@@ -3966,7 +3967,7 @@ export default function App() {
                           setNewMissionData({ name: '', description: '' });
                         }
                       }}
-                      className="flex-1 py-3 rounded-full bg-[#5A5A40] text-white font-medium hover:bg-[#4A4A30] transition-colors disabled:opacity-50"
+                      className="flex-1 py-3 rounded-full bg-[#9A6F08] text-white font-medium hover:bg-[#7F5A05] transition-colors disabled:opacity-50"
                     >
                       {isSubmitting ? 'Processando...' : (editingMissionId ? 'Salvar' : 'Criar')}
                     </button>
@@ -3999,7 +4000,7 @@ export default function App() {
                 className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto"
               >
                 <h3 className="text-2xl font-serif mb-6">Editar Adoração</h3>
-                <div className="text-sm text-[#5A5A40] mb-6 space-y-2">
+                <div className="text-sm text-[#9A6F08] mb-6 space-y-2">
                   <p>Você está editando a adoração <strong>{originalGroupName}</strong>.</p>
                   {isMultiSlot && (
                     <div className={cn(
@@ -4024,11 +4025,11 @@ export default function App() {
                 </div>
                 <div className="space-y-6">
                   <div>
-                    <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Nome</label>
+                    <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Nome</label>
                     <input 
                       value={groupEditName || ''}
                       onChange={e => setGroupEditName(e.target.value)}
-                      className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                      className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                       placeholder="Ex: Adoração ao Santíssimo"
                     />
                   </div>
@@ -4036,7 +4037,7 @@ export default function App() {
                   <div className={cn("space-y-6", (isPerpetualLike && groupEditIsPerpetual) && "opacity-40 pointer-events-none")}>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">
                           {isMultiSlot && groupEditIsPerpetual ? 'Hora Início' : 'Data Início'}
                         </label>
                         {isMultiSlot && groupEditIsPerpetual ? (
@@ -4046,17 +4047,17 @@ export default function App() {
                             type="date"
                             value={groupEditStartDate || ''}
                             onChange={e => setGroupEditStartDate(e.target.value)}
-                            className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                            className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                           />
                         )}
                       </div>
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Hora Início</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Hora Início</label>
                         <input 
                           type="time"
                           value={groupEditStartTime || ''}
                           onChange={e => setGroupEditStartTime(e.target.value)}
-                          className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                          className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                         />
                       </div>
                     </div>
@@ -4067,15 +4068,15 @@ export default function App() {
                         id="groupEditIsPerpetual"
                         checked={groupEditIsPerpetual}
                         onChange={e => setGroupEditIsPerpetual(e.target.checked)}
-                        className="w-4 h-4 rounded border-[#5A5A40] text-[#5A5A40] focus:ring-[#5A5A40]"
+                        className="w-4 h-4 rounded border-[#9A6F08] text-[#9A6F08] focus:ring-[#9A6F08]"
                       />
-                      <label htmlFor="groupEditIsPerpetual" className="text-sm text-[#5A5A40] font-bold">Adoração Perpétua</label>
+                      <label htmlFor="groupEditIsPerpetual" className="text-sm text-[#9A6F08] font-bold">Adoração Perpétua</label>
                     </div>
 
                     {!groupEditIsPerpetual && (
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">
+                          <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">
                             {isMultiSlot && groupEditIsPerpetual ? 'Hora Fim' : 'Data Fim'}
                           </label>
                           {isMultiSlot && groupEditIsPerpetual ? (
@@ -4085,17 +4086,17 @@ export default function App() {
                               type="date"
                               value={groupEditEndDate || ''}
                               onChange={e => setGroupEditEndDate(e.target.value)}
-                              className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                              className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                             />
                           )}
                         </div>
                         <div>
-                          <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Hora Fim</label>
+                          <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Hora Fim</label>
                           <input 
                             type="time"
                             value={groupEditEndTime || ''}
                             onChange={e => setGroupEditEndTime(e.target.value)}
-                            className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                            className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                           />
                         </div>
                       </div>
@@ -4105,7 +4106,7 @@ export default function App() {
                   <div className="flex gap-4 pt-4">
                     <button 
                       onClick={() => setIsGroupEditModalOpen(false)}
-                      className="flex-1 py-3 rounded-full border-2 border-[#5A5A40] text-[#5A5A40] font-medium hover:bg-[#F5F5F0] transition-colors"
+                      className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
                     >
                       Cancelar
                     </button>
@@ -4125,7 +4126,7 @@ export default function App() {
                           setIsGroupEditModalOpen(false);
                         }
                       }}
-                      className="flex-1 py-3 rounded-full bg-[#5A5A40] text-white font-medium hover:bg-[#4A4A30] transition-colors"
+                      className="flex-1 py-3 rounded-full bg-[#9A6F08] text-white font-medium hover:bg-[#7F5A05] transition-colors"
                     >
                       Salvar
                     </button>
@@ -4152,7 +4153,7 @@ export default function App() {
               className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl"
             >
               <h3 className="text-2xl font-serif mb-4">Excluir Adoração</h3>
-              <p className="text-sm text-[#5A5A40] mb-8">
+              <p className="text-sm text-[#9A6F08] mb-8">
                 Tem certeza que deseja excluir todos os <strong>{slots.filter(s => (s.name || 'Adoração Sem Nome') === groupToDelete).length}</strong> horários do grupo <strong>{groupToDelete}</strong>?
                 <br /><br />
                 Esta ação não pode ser desfeita.
@@ -4160,7 +4161,7 @@ export default function App() {
               <div className="flex gap-4">
                 <button 
                   onClick={() => setIsDeleteConfirmOpen(false)}
-                  className="flex-1 py-3 rounded-full border-2 border-[#5A5A40] text-[#5A5A40] font-medium hover:bg-[#F5F5F0] transition-colors"
+                  className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
                 >
                   Cancelar
                 </button>
@@ -4197,7 +4198,7 @@ export default function App() {
               className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl"
             >
               <h3 className="text-2xl font-serif mb-4">Excluir Horário</h3>
-              <p className="text-sm text-[#5A5A40] mb-8">
+              <p className="text-sm text-[#9A6F08] mb-8">
                 Tem certeza que deseja excluir este horário?
                 <br /><br />
                 Esta ação não pode ser desfeita.
@@ -4205,7 +4206,7 @@ export default function App() {
               <div className="flex gap-4">
                 <button 
                   onClick={() => setIsSingleDeleteConfirmOpen(false)}
-                  className="flex-1 py-3 rounded-full border-2 border-[#5A5A40] text-[#5A5A40] font-medium hover:bg-[#F5F5F0] transition-colors"
+                  className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
                 >
                   Cancelar
                 </button>
@@ -4228,11 +4229,11 @@ export default function App() {
               exit={{ opacity: 0, scale: 0.9 }}
               className="bg-white rounded-[32px] p-8 w-full max-w-sm shadow-2xl text-center"
             >
-              <div className="w-16 h-16 bg-[#5A5A40]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Calendar className="text-[#5A5A40]" size={32} />
+              <div className="w-16 h-16 bg-[#9A6F08]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Calendar className="text-[#9A6F08]" size={32} />
               </div>
               <h3 className="text-xl font-serif font-bold mb-4">Horário Recorrente</h3>
-              <p className="text-[#5A5A40] text-sm mb-8">
+              <p className="text-[#9A6F08] text-sm mb-8">
                 Este horário faz parte de uma série semanal. Deseja aplicar esta ação apenas a este horário ou a todos os próximos horários desta série?
               </p>
               <div className="space-y-3">
@@ -4271,7 +4272,7 @@ export default function App() {
                     setIsRecurringConfirmOpen(false);
                     setRecurringAction(null);
                   }}
-                  className="w-full py-3 rounded-full bg-[#5A5A40] text-white font-medium hover:bg-[#4A4A30] transition-colors"
+                  className="w-full py-3 rounded-full bg-[#9A6F08] text-white font-medium hover:bg-[#7F5A05] transition-colors"
                 >
                   Todos os próximos
                 </button>
@@ -4293,7 +4294,7 @@ export default function App() {
                     setIsRecurringConfirmOpen(false);
                     setRecurringAction(null);
                   }}
-                  className="w-full py-3 rounded-full border-2 border-[#5A5A40] text-[#5A5A40] font-medium hover:bg-[#F5F5F0] transition-colors"
+                  className="w-full py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
                 >
                   Apenas este
                 </button>
@@ -4327,16 +4328,16 @@ export default function App() {
               className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl overflow-y-auto max-h-[90vh]"
             >
               <h3 className="text-2xl font-serif mb-2">{editingSlotId ? 'Editar Adoração' : 'Nova Adoração'}</h3>
-              <p className="text-[#5A5A40] text-sm mb-6 italic">{selectedMission.name}</p>
+              <p className="text-[#9A6F08] text-sm mb-6 italic">{selectedMission.name}</p>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Nome da Adoração</label>
+                  <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Nome da Adoração</label>
                   <input 
                     type="text"
                     value={newSlotData.name || ''}
                     onChange={e => setNewSlotData(prev => ({ ...prev, name: e.target.value }))}
                     placeholder="Ex: Adoração ao Santíssimo"
-                    className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                    className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                   />
                 </div>
 
@@ -4347,9 +4348,9 @@ export default function App() {
                       id="isWeekly"
                       checked={newSlotData.isWeekly}
                       onChange={e => setNewSlotData(prev => ({ ...prev, isWeekly: e.target.checked, isPerpetual: false }))}
-                      className="w-4 h-4 rounded border-[#5A5A40] text-[#5A5A40] focus:ring-[#5A5A40]"
+                      className="w-4 h-4 rounded border-[#9A6F08] text-[#9A6F08] focus:ring-[#9A6F08]"
                     />
-                    <label htmlFor="isWeekly" className="text-sm text-[#5A5A40] font-bold">Adoração Semanal (Auto-gerada)</label>
+                    <label htmlFor="isWeekly" className="text-sm text-[#9A6F08] font-bold">Adoração Semanal (Auto-gerada)</label>
                   </div>
                   <div className="flex items-center gap-3">
                     <input 
@@ -4357,9 +4358,9 @@ export default function App() {
                       id="isPerpetual"
                       checked={newSlotData.isPerpetual}
                       onChange={e => setNewSlotData(prev => ({ ...prev, isPerpetual: e.target.checked, isWeekly: false }))}
-                      className="w-4 h-4 rounded border-[#5A5A40] text-[#5A5A40] focus:ring-[#5A5A40]"
+                      className="w-4 h-4 rounded border-[#9A6F08] text-[#9A6F08] focus:ring-[#9A6F08]"
                     />
-                    <label htmlFor="isPerpetual" className="text-sm text-[#5A5A40] font-bold">Adoração Perpétua (24h - Auto-gerada)</label>
+                    <label htmlFor="isPerpetual" className="text-sm text-[#9A6F08] font-bold">Adoração Perpétua (24h - Auto-gerada)</label>
                   </div>
                 </div>
 
@@ -4372,7 +4373,7 @@ export default function App() {
                       </p>
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-3">Dias da Semana</label>
+                      <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-3">Dias da Semana</label>
                       <div className="flex flex-wrap gap-2">
                         {['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((day, i) => (
                           <button
@@ -4387,8 +4388,8 @@ export default function App() {
                             }}
                             className={`w-8 h-8 rounded-full text-xs font-bold transition-colors ${
                               newSlotData.selectedDays.includes(i)
-                                ? 'bg-[#5A5A40] text-white'
-                                : 'bg-[#F5F5F0] text-[#5A5A40] border border-[#5A5A40]/20'
+                                ? 'bg-[#9A6F08] text-white'
+                                : 'bg-[#FBF6E9] text-[#9A6F08] border border-[#9A6F08]/20'
                             }`}
                           >
                             {day}
@@ -4398,45 +4399,45 @@ export default function App() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Hora Início</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Hora Início</label>
                         <input 
                           type="time"
                           value={newSlotData.startTime || ''}
                           onChange={e => setNewSlotData(prev => ({ ...prev, startTime: e.target.value }))}
-                          className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                          className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Hora Fim</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Hora Fim</label>
                         <input 
                           type="time"
                           value={newSlotData.endTime || ''}
                           onChange={e => setNewSlotData(prev => ({ ...prev, endTime: e.target.value }))}
-                          className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                          className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                         />
                       </div>
                     </div>
-                    <p className="text-[10px] text-[#5A5A40] mt-2 italic">Isso criará horários recorrentes para os próximos 3 meses nos dias selecionados.</p>
+                    <p className="text-[10px] text-[#9A6F08] mt-2 italic">Isso criará horários recorrentes para os próximos 3 meses nos dias selecionados.</p>
                   </div>
                 ) : (
                   <>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Data Início</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Data Início</label>
                         <input 
                           type="date"
                           value={newSlotData.startDate || ''}
                           onChange={e => setNewSlotData(prev => ({ ...prev, startDate: e.target.value }))}
-                          className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                          className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Hora Início</label>
+                        <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Hora Início</label>
                         <input 
                           type="time"
                           value={newSlotData.startTime || ''}
                           onChange={e => setNewSlotData(prev => ({ ...prev, startTime: e.target.value }))}
-                          className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                          className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                         />
                       </div>
                     </div>
@@ -4444,21 +4445,21 @@ export default function App() {
                     {!newSlotData.isWeekly && (!newSlotData.isPerpetual || !!editingSlotId) && (
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Data Fim</label>
+                          <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Data Fim</label>
                           <input 
                             type="date"
                             value={newSlotData.endDate || ''}
                             onChange={e => setNewSlotData(prev => ({ ...prev, endDate: e.target.value }))}
-                            className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                            className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs uppercase tracking-widest text-[#5A5A40] font-bold mb-2">Hora Fim</label>
+                          <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Hora Fim</label>
                           <input 
                             type="time"
                             value={newSlotData.endTime || ''}
                             onChange={e => setNewSlotData(prev => ({ ...prev, endTime: e.target.value }))}
-                            className="w-full border-b-2 border-[#5A5A40] py-2 focus:outline-none focus:border-[#1A1A1A] transition-colors"
+                            className="w-full border-b-2 border-[#9A6F08] py-2 focus:outline-none focus:border-[#2A2112] transition-colors"
                           />
                         </div>
                       </div>
@@ -4474,15 +4475,15 @@ export default function App() {
                     )}
 
                     {editingSlotId && (
-                      <div className="bg-[#F5F5F0] p-6 rounded-3xl space-y-4 mt-6">
+                      <div className="bg-[#FBF6E9] p-6 rounded-3xl space-y-4 mt-6">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-[#5A5A40] shadow-sm">
+                            <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-[#9A6F08] shadow-sm">
                               <RefreshCw size={20} />
                             </div>
                             <div>
-                              <p className="text-sm font-bold text-[#5A5A40]">Aplicar a Futuros</p>
-                              <p className="text-[10px] text-[#5A5A40] opacity-60 italic">Atualizar todos os horários desta série</p>
+                              <p className="text-sm font-bold text-[#9A6F08]">Aplicar a Futuros</p>
+                              <p className="text-[10px] text-[#9A6F08] opacity-60 italic">Atualizar todos os horários desta série</p>
                             </div>
                           </div>
                           <button 
@@ -4496,7 +4497,7 @@ export default function App() {
                             }}
                             className={cn(
                               "w-12 h-6 rounded-full transition-all relative",
-                              newSlotData.applyToFuture ? "bg-[#5A5A40]" : "bg-gray-300"
+                              newSlotData.applyToFuture ? "bg-[#9A6F08]" : "bg-gray-300"
                             )}
                           >
                             <div className={cn(
@@ -4507,14 +4508,14 @@ export default function App() {
                         </div>
 
                         {!newSlotData.isPerpetual && !newSlotData.isWeekly && !slots.find(s => s.id === editingSlotId)?.seriesId && (
-                          <div className="flex items-center justify-between pt-4 border-t border-[#5A5A40]/10">
+                          <div className="flex items-center justify-between pt-4 border-t border-[#9A6F08]/10">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-[#5A5A40] shadow-sm">
+                              <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-[#9A6F08] shadow-sm">
                                 <PlusCircle size={20} />
                               </div>
                               <div>
-                                <p className="text-sm font-bold text-[#5A5A40]">Tornar Perpétua (Auto-gerada)</p>
-                                <p className="text-[10px] text-[#5A5A40] opacity-60 italic">Converter em série automática de 30 dias</p>
+                                <p className="text-sm font-bold text-[#9A6F08]">Tornar Perpétua (Auto-gerada)</p>
+                                <p className="text-[10px] text-[#9A6F08] opacity-60 italic">Converter em série automática de 30 dias</p>
                               </div>
                             </div>
                             <button 
@@ -4528,7 +4529,7 @@ export default function App() {
                               }}
                               className={cn(
                                 "w-12 h-6 rounded-full transition-all relative",
-                                newSlotData.makePerpetual ? "bg-[#5A5A40]" : "bg-gray-300"
+                                newSlotData.makePerpetual ? "bg-[#9A6F08]" : "bg-gray-300"
                               )}
                             >
                               <div className={cn(
@@ -4546,7 +4547,7 @@ export default function App() {
                 <div className="flex gap-4 pt-4">
                   <button 
                     onClick={() => setIsSlotModalOpen(false)}
-                    className="flex-1 py-3 rounded-full border-2 border-[#5A5A40] text-[#5A5A40] font-medium hover:bg-[#F5F5F0] transition-colors"
+                    className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
                   >
                     Cancelar
                   </button>
@@ -4615,7 +4616,7 @@ export default function App() {
                         }
                       }
                     }}
-                    className="flex-1 py-3 rounded-full bg-[#5A5A40] text-white font-medium hover:bg-[#4A4A30] transition-colors"
+                    className="flex-1 py-3 rounded-full bg-[#9A6F08] text-white font-medium hover:bg-[#7F5A05] transition-colors"
                   >
                     {editingSlotId ? 'Salvar Alterações' : (newSlotData.isWeekly ? 'Criar Escala Semanal' : 'Adicionar')}
                   </button>
@@ -4648,7 +4649,7 @@ export default function App() {
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
                 className="bg-white rounded-[32px] w-full max-w-md overflow-hidden shadow-2xl my-auto"
               >
-                <div className="bg-[#5A5A40] p-8 text-white relative">
+                <div className="bg-[#9A6F08] p-8 text-white relative">
                   <button 
                     onClick={() => setSelectedParticipant(null)}
                     className="absolute top-6 right-6 p-2 hover:bg-white/10 rounded-full transition-colors"
@@ -4674,16 +4675,16 @@ export default function App() {
                 <div className="p-8 space-y-6">
                   <div className="grid grid-cols-2 gap-6">
                     <div className="space-y-1">
-                      <p className="text-[10px] uppercase tracking-widest text-[#5A5A40] font-bold opacity-60">Telefone</p>
-                      <div className="flex items-center gap-2 text-[#1A1A1A]">
-                        <Phone size={14} className="text-[#5A5A40]" />
+                      <p className="text-[10px] uppercase tracking-widest text-[#9A6F08] font-bold opacity-60">Telefone</p>
+                      <div className="flex items-center gap-2 text-[#2A2112]">
+                        <Phone size={14} className="text-[#9A6F08]" />
                         <span className="font-medium">{displayInfo.phone || 'Não informado'}</span>
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-[10px] uppercase tracking-widest text-[#5A5A40] font-bold opacity-60">Nível Formativo</p>
-                      <div className="flex items-center gap-2 text-[#1A1A1A]">
-                        <Shield size={14} className="text-[#5A5A40]" />
+                      <p className="text-[10px] uppercase tracking-widest text-[#9A6F08] font-bold opacity-60">Nível Formativo</p>
+                      <div className="flex items-center gap-2 text-[#2A2112]">
+                        <Shield size={14} className="text-[#9A6F08]" />
                         <span className="font-medium">{displayInfo.formativeLevel || 'N/A'}</span>
                       </div>
                     </div>
@@ -4709,7 +4710,7 @@ export default function App() {
                     )}
                     <button 
                       onClick={() => setSelectedParticipant(null)}
-                      className="w-full bg-[#F5F5F0] text-[#5A5A40] py-4 rounded-full font-bold hover:bg-[#E5E5E0] transition-colors"
+                      className="w-full bg-[#FBF6E9] text-[#9A6F08] py-4 rounded-full font-bold hover:bg-[#E9DDBE] transition-colors"
                     >
                       Fechar
                     </button>
@@ -4732,8 +4733,8 @@ const SidebarItem: React.FC<{ icon: React.ReactNode, label: string, active?: boo
       className={cn(
         "w-full flex items-center justify-between px-4 py-3 rounded-2xl transition-all duration-200",
         active 
-          ? "bg-[#5A5A40] text-white shadow-lg shadow-[#5A5A40]/20" 
-          : "text-[#5A5A40] hover:bg-[#F5F5F0]"
+          ? "bg-[#9A6F08] text-white shadow-lg shadow-[#9A6F08]/20" 
+          : "text-[#9A6F08] hover:bg-[#FBF6E9]"
       )}
     >
       <div className="flex items-center gap-4">
@@ -4743,7 +4744,7 @@ const SidebarItem: React.FC<{ icon: React.ReactNode, label: string, active?: boo
       {badge !== undefined && badge > 0 && (
         <span className={cn(
           "px-2 py-0.5 rounded-full text-[10px] font-bold",
-          active ? "bg-white text-[#5A5A40]" : "bg-red-500 text-white"
+          active ? "bg-white text-[#9A6F08]" : "bg-red-500 text-white"
         )}>
           {badge}
         </span>
@@ -4757,7 +4758,7 @@ const MissionCard: React.FC<{ mission: Mission, onClick: () => void, onShare?: (
     <motion.div 
       whileHover={{ y: -4 }}
       onClick={onClick}
-      className="bg-white rounded-[32px] p-8 text-left border border-[#E5E5E0] shadow-sm hover:shadow-md transition-all group relative cursor-pointer"
+      className="bg-white rounded-[32px] p-8 text-left border border-[#E9DDBE] shadow-sm hover:shadow-md transition-all group relative cursor-pointer"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -4768,7 +4769,7 @@ const MissionCard: React.FC<{ mission: Mission, onClick: () => void, onShare?: (
       }}
     >
       <div className="flex justify-between items-center mb-4">
-        <div className="w-12 h-12 bg-[#F5F5F0] rounded-2xl flex items-center justify-center text-[#5A5A40] group-hover:bg-[#5A5A40] group-hover:text-white transition-colors">
+        <div className="w-12 h-12 bg-[#FBF6E9] rounded-2xl flex items-center justify-center text-[#9A6F08] group-hover:bg-[#9A6F08] group-hover:text-white transition-colors">
           <Users size={24} />
         </div>
         <div className="flex items-center gap-2">
@@ -4778,7 +4779,7 @@ const MissionCard: React.FC<{ mission: Mission, onClick: () => void, onShare?: (
                 e.stopPropagation();
                 onAddSlot();
               }}
-              className="p-2 text-[#5A5A40] hover:bg-[#5A5A40] hover:text-white rounded-full transition-colors border border-[#E5E5E0]"
+              className="p-2 text-[#9A6F08] hover:bg-[#9A6F08] hover:text-white rounded-full transition-colors border border-[#E9DDBE]"
               title="Adicionar Horário"
             >
               <Plus size={18} />
@@ -4790,17 +4791,17 @@ const MissionCard: React.FC<{ mission: Mission, onClick: () => void, onShare?: (
                 e.stopPropagation();
                 onShare();
               }}
-              className="p-2 text-[#5A5A40] hover:bg-[#F5F5F0] rounded-full transition-colors"
+              className="p-2 text-[#9A6F08] hover:bg-[#FBF6E9] rounded-full transition-colors"
               title="Compartilhar Missão"
             >
               <Share2 size={18} />
             </button>
           )}
-          <ChevronRight className="text-[#E5E5E0] group-hover:text-[#5A5A40] transition-colors" />
+          <ChevronRight className="text-[#E9DDBE] group-hover:text-[#9A6F08] transition-colors" />
         </div>
       </div>
       <h3 className="text-xl font-serif font-bold mb-2">{mission.name}</h3>
-      <p className="text-[#5A5A40] text-sm line-clamp-2 italic">{mission.description}</p>
+      <p className="text-[#9A6F08] text-sm line-clamp-2 italic">{mission.description}</p>
     </motion.div>
   );
 }
@@ -4844,13 +4845,13 @@ const SlotCard: React.FC<{
 
   return (
     <div className={cn(
-      "bg-white rounded-2xl p-3 border border-[#E5E5E0] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:shadow-md transition-all",
+      "bg-white rounded-2xl p-3 border border-[#E9DDBE] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:shadow-md transition-all",
       slot.isCancelled && "opacity-60 bg-gray-50",
-      slot.isMass && "border-l-4 border-l-[#5A5A40]"
+      slot.isMass && "border-l-4 border-l-[#9A6F08]"
     )}>
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 flex-1">
         <div className="flex flex-col gap-0.5 min-w-[140px]">
-          <div className="flex items-center gap-2 text-[#5A5A40]">
+          <div className="flex items-center gap-2 text-[#9A6F08]">
             <Clock size={16} />
             <span className="text-base font-serif font-bold">
               <span className="capitalize">{format(startTime, 'EEE, dd/MM', { locale: ptBR })}</span> - {format(startTime, 'HH:mm')} 
@@ -4876,7 +4877,7 @@ const SlotCard: React.FC<{
                       <button 
                         key={p.uid} 
                         onClick={() => onParticipantClick(p, slot)}
-                        className="h-6 w-6 rounded-full ring-2 ring-white bg-[#5A5A40] flex items-center justify-center text-[8px] text-white font-bold hover:scale-110 transition-transform overflow-hidden"
+                        className="h-6 w-6 rounded-full ring-2 ring-white bg-[#9A6F08] flex items-center justify-center text-[8px] text-white font-bold hover:scale-110 transition-transform overflow-hidden"
                         title={p.displayName}
                       >
                         {p.photoURL ? (
@@ -4890,41 +4891,41 @@ const SlotCard: React.FC<{
                   <div className="flex flex-col">
                     <button 
                       onClick={() => onParticipantClick(latestParticipants[0], slot)}
-                      className="text-xs font-medium text-[#5A5A40] truncate max-w-[120px] hover:underline text-left"
+                      className="text-xs font-medium text-[#9A6F08] truncate max-w-[120px] hover:underline text-left"
                     >
                       {latestParticipants[0].displayName}
                       {latestParticipants.length > 1 && ` +${latestParticipants.length - 1}`}
                     </button>
                     {(isAdmin || isResponsible) && latestParticipants[0].phone && (
-                      <span className="text-[9px] text-[#5A5A40] opacity-70">{latestParticipants[0].phone}</span>
+                      <span className="text-[9px] text-[#9A6F08] opacity-70">{latestParticipants[0].phone}</span>
                     )}
                   </div>
                 </div>
               ) : (
                 !slot.isCancelled && !slot.isMass && (
-                  <span className="text-xs text-[#5A5A40] italic opacity-60 font-medium">Vago</span>
+                  <span className="text-xs text-[#9A6F08] italic opacity-60 font-medium">Vago</span>
                 )
               )}
               {slot.isMass && slot.participants.length === 0 && (
-                <span className="text-xs text-[#5A5A40] italic opacity-60 font-medium">Evento Comunitário</span>
+                <span className="text-xs text-[#9A6F08] italic opacity-60 font-medium">Evento Comunitário</span>
               )}
             </div>
           </div>
           <div className="flex flex-col gap-0.5">
             {slot.name && (
-              <span className="text-[10px] font-bold text-[#1A1A1A] opacity-70 truncate max-w-[200px]" title={slot.name}>
+              <span className="text-[10px] font-bold text-[#2A2112] opacity-70 truncate max-w-[200px]" title={slot.name}>
                 {slot.name}
               </span>
             )}
             {showMissionName && (slot as any).missionId && (
-              <span className="text-[9px] font-medium text-[#5A5A40] opacity-60">
+              <span className="text-[9px] font-medium text-[#9A6F08] opacity-60">
                 Missão: {(slot as any).missionId}
               </span>
             )}
           </div>
           <div className="flex flex-wrap gap-1">
             {slot.isMass && (
-              <span className="text-[9px] uppercase tracking-widest font-bold text-[#5A5A40] bg-[#F5F5F0] px-2 py-0.5 rounded w-fit">
+              <span className="text-[9px] uppercase tracking-widest font-bold text-[#9A6F08] bg-[#FBF6E9] px-2 py-0.5 rounded w-fit">
                 Missa
               </span>
             )}
@@ -4945,7 +4946,7 @@ const SlotCard: React.FC<{
                 href={getGoogleCalendarLink(slot)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-[#F5F5F0] text-[#5A5A40] rounded-full hover:bg-[#5A5A40] hover:text-white transition-all shadow-sm"
+                className="p-2 bg-[#FBF6E9] text-[#9A6F08] rounded-full hover:bg-[#9A6F08] hover:text-white transition-all shadow-sm"
                 title="Adicionar à Agenda"
               >
                 <CalendarDays size={16} />
@@ -4954,14 +4955,14 @@ const SlotCard: React.FC<{
             {isParticipating ? (
               <button 
                 onClick={onLeave} 
-                className="bg-[#5A5A40] text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 hover:bg-red-700 transition-colors"
+                className="bg-[#9A6F08] text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 hover:bg-red-700 transition-colors"
               >
                 <CheckCircle2 size={14} /> Sair
               </button>
             ) : (
               <button 
                 onClick={onJoin} 
-                className="border-2 border-[#5A5A40] text-[#5A5A40] px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 hover:bg-[#5A5A40] hover:text-white transition-all"
+                className="border-2 border-[#9A6F08] text-[#9A6F08] px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 hover:bg-[#9A6F08] hover:text-white transition-all"
               >
                 <Plus size={14} /> Participar
               </button>
@@ -4969,10 +4970,10 @@ const SlotCard: React.FC<{
           </>
         )}
         {(isAdmin || isResponsible) && (
-          <div className="flex items-center gap-1 border-l border-[#E5E5E0] pl-2 ml-2">
+          <div className="flex items-center gap-1 border-l border-[#E9DDBE] pl-2 ml-2">
             <button 
               onClick={onEdit}
-              className="p-2 rounded-full text-gray-400 hover:bg-gray-100 hover:text-[#5A5A40] transition-all"
+              className="p-2 rounded-full text-gray-400 hover:bg-gray-100 hover:text-[#9A6F08] transition-all"
               title="Editar Horário"
             >
               <Edit size={18} />
@@ -4981,7 +4982,7 @@ const SlotCard: React.FC<{
               onClick={() => onToggleStatus({ isMass: !slot.isMass })} 
               className={cn(
                 "p-2 rounded-full transition-all",
-                slot.isMass ? "text-[#5A5A40] bg-[#F5F5F0]" : "text-gray-400 hover:bg-gray-100"
+                slot.isMass ? "text-[#9A6F08] bg-[#FBF6E9]" : "text-gray-400 hover:bg-gray-100"
               )}
               title={slot.isMass ? "Remover Missa" : "Marcar como Missa"}
             >
