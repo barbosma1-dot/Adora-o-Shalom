@@ -12,21 +12,18 @@ export default defineConfig(({mode}) => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.ico', 'icon.svg'],
+        includeAssets: ['favicon.ico', 'favicon.png', 'apple-touch-icon.png', 'logo.png'],
         manifest: {
           name: 'Adoração Shalom',
           short_name: 'Adoração Sh',
           description: 'Gerenciamento de escalas de adoração',
-          theme_color: '#5A5A40',
-          background_color: '#F5F5DC',
+          theme_color: '#D4A024',
+          background_color: '#FBF6E9',
           display: 'standalone',
           icons: [
-            {
-              src: 'icon.svg',
-              sizes: '512x512',
-              type: 'image/svg+xml',
-              purpose: 'any maskable'
-            }
+            { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
           ]
         }
       })
