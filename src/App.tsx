@@ -1610,9 +1610,15 @@ export default function App() {
 
   const selectMission = async (missionId: string) => {
     if (!user || !supabase) return;
-    const { error } = await supabase.from('profiles').update({ mission_id: missionId, status: 'active' }).eq('id', user.id);
-    if (error) {
+    // Tabela real é users (chave uid); a antiga 'profiles' não existe.
+    const { data, error } = await supabase
+      .from('users')
+      .update({ mission_id: missionId, status: 'active' })
+      .eq('uid', user.id)
+      .select('uid');
+    if (error || !data || data.length === 0) {
       console.error("Error setting mission:", error);
+      toast.error('Não foi possível definir a missão.');
       return;
     }
     setProfile(prev => prev ? { ...prev, missionId, status: 'active' } : { uid: user.id, email: user.email || '', role: 'user', missionId, status: 'active' } as UserProfile);
@@ -1620,7 +1626,25 @@ export default function App() {
 
   const approveMember = async (userId: string) => {
     if (!supabase) return;
-    await supabase.from('profiles').update({ status: 'active' }).eq('id', userId);
+    try {
+      // Tabela real é users (chave uid). As policies só deixam o admin alterar a linha de outra pessoa;
+      // .select() permite detectar quando nenhuma linha foi atualizada (sem erro do banco).
+      const { data, error } = await supabase
+        .from('users')
+        .update({ status: 'active' })
+        .eq('uid', userId)
+        .select('uid');
+      if (error) throw error;
+      if (!data || data.length === 0) {
+        toast.error('Sem permissão para acolher este membro. Peça a um administrador.');
+        return;
+      }
+      setMissionMembers(prev => prev.map(m => (m.uid === userId ? { ...m, status: 'active' } : m)));
+      toast.success('Membro acolhido!');
+    } catch (error) {
+      console.error('Error approving member:', error);
+      toast.error('Não foi possível acolher o membro.');
+    }
   };
 
   const createSlot = async (missionId: string, name: string, start: Date, end: Date | null, isMass: boolean = false, isCancelled: boolean = false) => {
