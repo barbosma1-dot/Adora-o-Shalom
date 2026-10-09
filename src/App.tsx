@@ -237,13 +237,10 @@ export default function App() {
 
         if (reallyVacant.length > 0) {
           // Fetch all global admins
-          const { data: admins, error: adminError } = await supabase
-            .from('users')
-            .select('uid')
-            .eq('role', 'admin');
+          const { data: admins, error: adminError } = await supabase.rpc('ad_admin_uids');
           
           if (adminError) throw adminError;
-          const adminIds = admins.map(a => a.uid);
+          const adminIds = ((admins || []) as any[]).map(a => (typeof a === 'string' ? a : a.uid));
 
           for (const slot of reallyVacant) {
             const mission = slot.mission;
@@ -1076,24 +1073,21 @@ export default function App() {
   useEffect(() => {
     if (!selectedMission || !user || !supabase) return;
     
-    const isResponsible = selectedMission.responsibleIds?.includes(user.id);
-    const isMember = isAdmin || profile?.missionId === selectedMission.id || isResponsible;
-    
-    if (!isMember) {
-      setMissionMembers([]);
-      return;
-    }
+    // A visibilidade é decidida no banco (RPC ad_mission_members): admin, membro da missão,
+    // responsável ou quem participa de escalas dessa missão.
 
     const fetchMembers = async () => {
-      const { data, error } = await supabase.from('users').select('*').eq('mission_id', selectedMission.id);
+      const { data, error } = await supabase.rpc('ad_mission_members', { p_mission_id: selectedMission.id });
       if (error) {
-        handleSupabaseError(error, 'list', `users?missionId=${selectedMission.id}`);
+        handleSupabaseError(error, 'list', `ad_mission_members?missionId=${selectedMission.id}`);
         return;
       }
-      setMissionMembers(data.map(u => ({
+      setMissionMembers((data || []).map((u: any) => ({
         uid: u.uid,
         displayName: u.display_name,
+        fullName: u.full_name,
         email: u.email,
+        phone: u.phone,
         photoURL: u.photo_url,
         role: u.role,
         status: u.status,
@@ -1101,12 +1095,14 @@ export default function App() {
       } as UserProfile)));
     };
     fetchMembers();
+    // O realtime não entrega linhas de outros usuários sob RLS; atualiza por intervalo.
+    const membersPoll = setInterval(fetchMembers, 60000);
     
     const membersChannel = supabase.channel(`members:${selectedMission.id}`).on('postgres_changes', { event: '*', schema: 'public', table: 'users', filter: `mission_id=eq.${selectedMission.id}` }, () => {
       fetchMembers();
     }).subscribe();
     
-    return () => { supabase.removeChannel(membersChannel); };
+    return () => { clearInterval(membersPoll); supabase.removeChannel(membersChannel); };
   }, [selectedMission, user, isAdmin, profile?.missionId]);
 
   // Auto-select mission for users when profile changes
