@@ -1,11 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 import { wopSync, type WopSyncEnv } from "../_wopsync";
 
-// POST /api/integrations/wop/sync[?force=1|?full=1|?dry=1]
+// POST /api/integrations/wop/sync[?force=1|?full=1|?dry=1]   (pasta em minúsculas: functions/api/integrations/wop/)
 // Qualquer usuário logado pode disparar a sincronização normal (limitada a 1 por minuto no banco).
-// force/full/dry só para admin do EvanSh. Exige o Bearer (access token) do Supabase do EvanSh; sem CORS aberto.
-// Variáveis (Cloudflare Pages do EvanSh): VITE_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (já existem),
-// WOP_SUPABASE_URL, WOP_SUPABASE_ANON_KEY, WOP_SYNC_KEY (Secret) e EVANSH_SYNC_SOURCE=wop (liga).
+// force/full/dry só para admin do Adoração. Exige o Bearer (access token) do Supabase do Adoração; sem CORS aberto.
+// Variáveis (Cloudflare Pages do Adoração): VITE_SUPABASE_URL (ou SUPABASE_URL) e SUPABASE_SERVICE_ROLE_KEY (Secret),
+// WOP_SUPABASE_URL, WOP_SUPABASE_ANON_KEY, WOP_SYNC_KEY (Secret, chave do app "adoracao") e ADORACAO_SYNC_SOURCE=wop (liga).
 interface Env extends WopSyncEnv {
   VITE_SUPABASE_URL?: string;
   SUPABASE_URL?: string;
