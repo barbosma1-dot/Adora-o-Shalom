@@ -60,5 +60,19 @@ Certifique-se de configurar estas duas chaves no painel do seu projeto do Cloudf
 | `VITE_SUPABASE_URL` | URL de conexão da API | Settings > API > Project URL |
 | `VITE_SUPABASE_ANON_KEY` | Chave pública anônima do cliente | Settings > API > `anon` `public` key |
 
+## 🔗 Integração com o Wop (cadastro de usuários)
+
+O Wop é dono do cadastro. O Adoração Sh só **consome** o feed de usuários (contrato v2) pela rota `functions/api/integrations/wop/sync.ts` (minúsculo). Configure em **Settings > Environment variables** (Production e Preview). As chaves são **Secrets** — nunca use o prefixo `VITE_`.
+
+| Variável | Tipo | Descrição |
+|---|---|---|
+| `ADORACAO_SYNC_SOURCE` | Texto | `wop` liga a integração; qualquer outro valor desliga |
+| `WOP_SUPABASE_URL` | Texto | URL do Supabase do Wop (`https://...supabase.co`) |
+| `WOP_SUPABASE_ANON_KEY` | Secret | Chave anon do Supabase do Wop |
+| `WOP_SYNC_KEY` | Secret | Chave do app `adoracao` (escopo `sync:read`) gerada no Wop |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret | Service role **deste** app (Adoração Sh); nunca a de outro app |
+
+Regras: o admin local nunca é alterado pelo feed; nada é apagado por causa do feed; a rotina é idempotente e não cria usuário (só atualiza quem já tem perfil no Adoração Sh). Para testar sem gravar, use o dry-run da rota.
+
 ---
 **Pronto!** Seguindo um desses dois métodos, sua transição do Netlify para o Cloudflare Pages estará completa e o aplicativo de escalas de adoração rodará de forma estável, segura e extremamente rápida globalmente.

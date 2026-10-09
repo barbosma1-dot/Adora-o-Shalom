@@ -1,20 +1,21 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Adoração Shalom
 
-# Run and deploy your AI Studio app
+Escalas de adoração da Comunidade Católica Shalom. React + TypeScript (Vite), Supabase e Cloudflare Pages.
 
-This contains everything you need to run your app locally.
+## Rodar localmente
 
-View your app in AI Studio: https://ai.studio/apps/84d3aa6a-a164-4115-ab61-ac75fd5cfa3c
+**Pré-requisito:** Node.js
 
-## Run Locally
+1. Instale as dependências: `npm install`
+2. Copie `.env.example` para `.env.local` e preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`
+3. Rode: `npm run dev`
 
-**Prerequisites:**  Node.js
+Verificações antes de publicar: `npx tsc --noEmit` e `npm run build`.
 
+## Implantação
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Veja `CLOUDFLARE_PAGES.md` (build, variáveis do Supabase e variáveis da integração com o Wop).
+
+## Usuários
+
+O cadastro é do Wop: o Adoração Sh recebe o feed de usuários pela rota `functions/api/integrations/wop/sync.ts`. O admin local nunca é alterado pelo feed e nada é apagado por causa dele. A regra das escalas (séries e horários) continua local.
