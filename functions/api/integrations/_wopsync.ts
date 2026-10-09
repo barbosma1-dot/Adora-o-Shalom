@@ -1,28 +1,27 @@
-// EvanSh <- Wop (hub de usuários): consome o feed contínuo de identidade, nível, função, área e escopo.
-// Só servidor: as chaves (WOP_SYNC_KEY) nunca vão ao navegador. A aplicação no banco é feita por RPCs service_role (ev_*).
-// Ligar: EVANSH_SYNC_SOURCE=wop (sem ela o endpoint responde "não ligada"; a simulação ?dry=1 funciona antes de ligar).
-// Rollback: apagar EVANSH_SYNC_SOURCE e publicar de novo (os usuários ficam como estão).
+// Adoração Sh <- Wop (hub de usuários): consome o feed contínuo de nível, função, área, regional, missão e ativo.
+// Só servidor: a chave (WOP_SYNC_KEY) nunca vai ao navegador. A aplicação no banco é feita por RPCs service_role (ad_*).
+// Ligar: ADORACAO_SYNC_SOURCE=wop (sem ela o endpoint responde "desligada"; a simulação ?dry=1 funciona antes de ligar).
+// Rollback: apagar ADORACAO_SYNC_SOURCE e publicar de novo (os usuários ficam como estão).
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export interface WopSyncEnv {
-  EVANSH_SYNC_SOURCE?: string;   // "wop" liga a aplicação
+  ADORACAO_SYNC_SOURCE?: string;  // "wop" liga a aplicação
   WOP_SUPABASE_URL?: string;
   WOP_SUPABASE_ANON_KEY?: string;
-  WOP_SYNC_KEY?: string;         // chave do app "evansh" emitida no Wop (hub_issue_key). Só em Cloudflare Secrets.
+  WOP_SYNC_KEY?: string;          // chave do app "adoracao" emitida no Wop (hub_issue_key). Só em Cloudflare Secrets.
 }
 export interface WopSyncContext { userId: string; admin: SupabaseClient }
 export interface WopSyncOptions {
-  force?: boolean; // ignora o limite de 60 s (só admin do EvanSh)
-  full?: boolean;  // ressincronização total pelo snapshot (só admin do EvanSh)
+  force?: boolean; // ignora o limite de 60 s (só admin do Adoração)
+  full?: boolean;  // ressincronização total pelo snapshot (só admin do Adoração)
   dry?: boolean;   // simulação (só admin): aplica o snapshot numa subtransação e desfaz
 }
 
 const PAGE_LIMIT = 200;
 const MAX_PAGES = 10;
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function wopSyncEnabled(env: WopSyncEnv): boolean {
-  return String(env.EVANSH_SYNC_SOURCE || "").trim().toLowerCase() === "wop";
+  return String(env.ADORACAO_SYNC_SOURCE || "").trim().toLowerCase() === "wop";
 }
 
 export function wopKeysConfigured(env: WopSyncEnv): boolean {
@@ -48,14 +47,17 @@ async function wopRpc(env: WopSyncEnv, fn: string, args: Record<string, unknown>
   }
 }
 
-async function callerScope(admin: SupabaseClient, userId: string) {
-  if (!UUID_RE.test(userId)) return null;
-  const { data } = await admin.from("users").select("role, regional_id, mission_id").eq("id", userId).limit(1);
-  return data && data[0] ? (data[0] as { role: string; regional_id: string | null; mission_id: string | null }) : null;
+// No Adoração a chave de users é uid (TEXT = auth.users.id) e a regional é a coluna "regional".
+interface CallerScope { role: string; regional: string | null; mission_id: string | null; area: string | null; ativo: boolean | null }
+
+async function callerScope(admin: SupabaseClient, userId: string): Promise<CallerScope | null> {
+  if (!userId) return null;
+  const { data } = await admin.from("users").select("role, regional, mission_id, area, ativo").eq("uid", userId).limit(1);
+  return data && data[0] ? (data[0] as CallerScope) : null;
 }
 
-const sameScope = (a: any, b: any) =>
-  !!a && !!b && a.role === b.role && a.regional_id === b.regional_id && a.mission_id === b.mission_id;
+const sameScope = (a: CallerScope | null, b: CallerScope | null) =>
+  !!a && !!b && a.role === b.role && a.regional === b.regional && a.mission_id === b.mission_id && a.area === b.area && a.ativo === b.ativo;
 
 export async function wopSync(
   ctx: WopSyncContext,
@@ -67,7 +69,7 @@ export async function wopSync(
     return { status: 503, body: { error: "Sincronização com o Wop não configurada.", configured: false } };
   }
   if (!opts.dry && !wopSyncEnabled(env)) {
-    return { status: 503, body: { error: "Sincronização com o Wop desligada (EVANSH_SYNC_SOURCE).", configured: true, enabled: false } };
+    return { status: 503, body: { error: "Sincronização com o Wop desligada (ADORACAO_SYNC_SOURCE).", configured: true, enabled: false } };
   }
   const before = await callerScope(ctx.admin, ctx.userId);
   if ((opts.force || opts.full || opts.dry) && before?.role !== "admin") {
@@ -76,8 +78,8 @@ export async function wopSync(
 
   if (opts.dry) {
     try {
-      const snap = await wopRpc(env, "wop_evansh_snapshot_full", {}, fetchImpl);
-      const sim = await ctx.admin.rpc("ev_wop_dry_run", { p_snap: snap });
+      const snap = await wopRpc(env, "wop_adoracao_snapshot_full", {}, fetchImpl);
+      const sim = await ctx.admin.rpc("ad_wop_dry_run", { p_snap: snap });
       if (sim.error) throw new Error(`dry_run:${sim.error.message}`.slice(0, 120));
       return { status: 200, body: { ok: true, ...sim.data } };
     } catch {
@@ -85,7 +87,7 @@ export async function wopSync(
     }
   }
 
-  const claim = await ctx.admin.rpc("ev_sync_claim", { p_force: !!(opts.force || opts.full) });
+  const claim = await ctx.admin.rpc("ad_sync_claim", { p_force: !!(opts.force || opts.full) });
   if (claim.error || !claim.data) return { status: 500, body: { error: "Sincronização indisponível." } };
   if (!claim.data.run) return { status: 200, body: { ok: true, skipped: claim.data.reason } };
 
@@ -96,8 +98,8 @@ export async function wopSync(
 
   const runSnapshot = async () => {
     mode = "snapshot";
-    const snap = await wopRpc(env, "wop_evansh_snapshot_full", {}, fetchImpl);
-    const applied = await ctx.admin.rpc("ev_wop_apply_snapshot", { p_snap: snap });
+    const snap = await wopRpc(env, "wop_adoracao_snapshot_full", {}, fetchImpl);
+    const applied = await ctx.admin.rpc("ad_wop_apply_snapshot", { p_snap: snap });
     if (applied.error) throw new Error(`apply_snapshot:${applied.error.message}`.slice(0, 120));
     totals.catalog_changed += applied.data?.catalog_changed ?? 0;
     totals.users_changed += applied.data?.users_changed ?? 0;
@@ -110,12 +112,12 @@ export async function wopSync(
       await runSnapshot();
     } else {
       for (let page = 0; page < MAX_PAGES; page++) {
-        const d = await wopRpc(env, "wop_evansh_changes", { p_since: cursor, p_limit: PAGE_LIMIT }, fetchImpl);
+        const d = await wopRpc(env, "wop_adoracao_changes", { p_since: cursor, p_limit: PAGE_LIMIT }, fetchImpl);
         if (d?.full_resync_required) { await runSnapshot(); break; }
         if (!Array.isArray(d?.events)) throw new Error("resposta_invalida");
         totals.pages++;
         totals.events += d.events.length;
-        const applied = await ctx.admin.rpc("ev_wop_apply_events", { p_events: d.events, p_next_cursor: Number(d.next_cursor) });
+        const applied = await ctx.admin.rpc("ad_wop_apply_events", { p_events: d.events, p_next_cursor: Number(d.next_cursor) });
         if (applied.error) throw new Error(`apply_events:${applied.error.message}`.slice(0, 120));
         totals.catalog_changed += applied.data?.catalog_changed ?? 0;
         totals.users_changed += applied.data?.users_changed ?? 0;
@@ -129,7 +131,7 @@ export async function wopSync(
   }
 
   const status = failure ? "erro" : totals.errors > 0 ? "parcial" : "ok";
-  await ctx.admin.rpc("ev_sync_finish", { p_status: status, p_error: failure, p_mode: mode });
+  await ctx.admin.rpc("ad_sync_finish", { p_status: status, p_error: failure, p_mode: mode });
   if (failure) return { status: 502, body: { error: "Não foi possível sincronizar com o Wop.", mode } };
 
   const after = await callerScope(ctx.admin, ctx.userId);
