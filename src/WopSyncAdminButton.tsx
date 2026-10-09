@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { supabase } from './supabase';
+import { supabase } from './lib/supabase';
 
 // Sincronização com o Wop (hub de usuários).
-// 1) Para QUALQUER usuário logado: ao entrar (e ao voltar à aba depois de 5 min) chama a Function do EvanSh, que busca o feed do Wop
+// 1) Para QUALQUER usuário logado: ao entrar (e ao voltar à aba depois de 5 min) chama a Function do Adoração Sh, que busca o feed do Wop
 //    e atualiza nível, função, área e escopo. Se o PRÓPRIO nível/escopo mudou, recarrega a página uma vez (anti-laço de 2 min).
-// 2) Só para admin do EvanSh: botão discreto "Wop" com Simular, Sincronizar agora, Ressincronizar tudo e o status.
+// 2) Só para admin do Adoração Sh: botão discreto "Wop" com Simular, Sincronizar agora, Ressincronizar tudo e o status.
 // Nenhuma chave passa pelo navegador: a Function usa os Secrets do Cloudflare.
 
 const SYNC_URL = '/api/integrations/wop/sync';
-const LAST_KEY = 'evansh_wop_sync_at';
-const RELOAD_KEY = 'evansh_wop_reload_at';
-const OFF_KEY = 'evansh_wop_sync_off';
+const LAST_KEY = 'adoracao_wop_sync_at';
+const RELOAD_KEY = 'adoracao_wop_reload_at';
+const OFF_KEY = 'adoracao_wop_sync_off';
 const MIN_GAP_MS = 5 * 60 * 1000;
 const RELOAD_GAP_MS = 2 * 60 * 1000;
 
@@ -56,9 +56,9 @@ function summarize(b: any): string {
   if (!b) return 'Sem resposta.';
   if (b.error) return String(b.error);
   if (b.dry_run) {
-    const u = b.users || {}; const a = b.applied || {}; const c = b.catalog_unmapped || {};
-    return `Simulação (nada foi gravado): mudariam ${u.changed ?? 0} usuário(s) — rebaixados ${u.demoted ?? 0}, promovidos ${u.promoted ?? 0}, só escopo ${u.scope_only ?? 0}. ` +
-      `Ausentes do Wop: ${a.users_absent_in_wop ?? 0}. Regionais/missões sem vínculo: ${(c.regional ?? 0) + (c.mission ?? 0)}. Erros: ${a.errors ?? 0}.`;
+    const u = b.users || {}; const a = b.applied || {}; const c = b.catalog || {};
+    return `Simulação (nada foi gravado): mudariam ${u.changed ?? 0} usuário(s) — rebaixados ${u.demoted ?? 0}, promovidos ${u.promoted ?? 0}, só escopo ${u.scope_only ?? 0}, desativados ${u.deactivated ?? 0}. ` +
+      `Ausentes do Wop: ${a.users_absent_in_wop ?? 0}. Catálogo: ${a.catalog_changed ?? 0} alteração(ões); regionais ${c.regional ?? 0}, missões vinculadas ${c.mission_mapeadas ?? 0}, sem vínculo ${c.mission_sem_vinculo ?? 0}. Erros: ${a.errors ?? 0}.`;
   }
   if (b.skipped) return b.skipped === 'recent' ? 'Sincronizado há menos de 1 minuto.' : 'Já há uma sincronização em andamento.';
   return `${b.ok ? 'Sincronizado' : 'Sincronizado com ressalvas'} (${b.mode}): ${b.users_changed ?? 0} usuário(s) e ${b.catalog_changed ?? 0} item(ns) de catálogo atualizados; erros ${b.errors ?? 0}.`;
@@ -74,7 +74,7 @@ export default function WopSyncAdminButton() {
 
   const loadRole = useCallback(async (uid: string) => {
     try {
-      const { data } = await supabase.from('users').select('role').eq('id', uid).maybeSingle();
+      const { data } = await supabase.from('users').select('role').eq('uid', uid).maybeSingle();
       setIsAdmin(data?.role === 'admin');
     } catch { setIsAdmin(false); }
   }, []);
@@ -108,7 +108,7 @@ export default function WopSyncAdminButton() {
 
   const loadStatus = async () => {
     try {
-      const { data, error } = await supabase.rpc('ev_sync_status');
+      const { data, error } = await supabase.rpc('ad_sync_status');
       setStatus(error ? null : data);
     } catch { setStatus(null); }
   };
@@ -131,7 +131,7 @@ export default function WopSyncAdminButton() {
           <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 6 }}>Sincronizar com o Wop</div>
           <div style={{ fontSize: 11, color: '#475569', marginBottom: 8 }}>
             {st
-              ? `Último: ${st.last_status || '—'}${st.last_ok_at ? ` · ok em ${new Date(st.last_ok_at).toLocaleString('pt-BR')}` : ''} · vinculadas ${status?.entidades?.vinculadas ?? 0}, sem vínculo ${status?.entidades?.sem_vinculo ?? 0}`
+              ? `Último: ${st.last_status || '—'}${st.last_ok_at ? ` · ok em ${new Date(st.last_ok_at).toLocaleString('pt-BR')}` : ''} · regionais ${status?.entidades?.regionais ?? 0}, missões vinculadas ${status?.entidades?.missoes_vinculadas ?? 0}, sem vínculo ${status?.entidades?.missoes_sem_vinculo ?? 0}`
               : 'Sem status ainda.'}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

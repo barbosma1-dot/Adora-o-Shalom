@@ -5,7 +5,12 @@ export interface UserProfile {
   email: string;
   photoURL: string;
   phone?: string;
-  role: 'admin' | 'user';
+  role: 'admin' | 'regional_coordinator' | 'mission_coordinator' | 'sector_coordinator' | 'user';
+  funcao?: string | null;
+  area?: 'financeiro' | 'apostolico' | 'formativo' | null;
+  regional?: string | null;
+  wopMissionId?: string | null;
+  ativo?: boolean;
   missionId?: string;
   status?: 'pending' | 'active';
   engagement?: 'Amigo' | 'Obra' | 'Cal' | 'CV';

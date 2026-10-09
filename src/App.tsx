@@ -700,55 +700,44 @@ export default function App() {
       }
 
       if (data) {
-        let finalRole = data.role;
-        if (user.email?.toLowerCase() === 'barbosma1@gmail.com' && data.role !== 'admin') {
-          try {
-            await supabase.from('users').update({ role: 'admin' }).eq('uid', user.id);
-            finalRole = 'admin';
-            console.log('Role updated to admin automatically for barbosma1@gmail.com');
-          } catch (updateErr) {
-            console.error('Failed to auto-update admin role in DB:', updateErr);
-          }
-        }
-
         const userData = {
           ...data,
-          role: finalRole,
           missionId: data.mission_id,
           fullName: data.full_name,
           photoURL: data.photo_url,
           displayName: data.display_name
         } as UserProfile;
         setProfile(userData);
-        const isAdminUser = userData.role === 'admin' || user.email?.toLowerCase() === 'barbosma1@gmail.com';
+        const isAdminUser = userData.role === 'admin';
         setIsAdmin(isAdminUser);
         if (!userData.phone || !userData.fullName || !userData.engagement || (!userData.missionId && !isAdminUser)) {
           setShowProfileSetup(true);
         }
       } else {
-        // New user
+        // New user: o banco decide o nível (admin só se o e-mail estiver em adoracao_admin_emails)
         const newProfile: any = {
           uid: user.id,
           display_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'Usuário',
           email: user.email || '',
           photo_url: user.user_metadata?.avatar_url || '',
-          role: user.email?.toLowerCase() === 'barbosma1@gmail.com' ? 'admin' : 'user',
           status: 'active'
         };
-        
+
         const { error: insertError } = await supabase.from('users').insert([newProfile]);
         if (insertError) {
           handleSupabaseError(insertError, 'create', 'users');
         } else {
+          const { data: created } = await supabase.from('users').select('*').eq('uid', user.id).maybeSingle();
+          const row: any = created || { ...newProfile, role: 'user' };
           setProfile({
-            ...newProfile,
-            missionId: null,
-            fullName: '',
-            phone: '',
-            displayName: newProfile.display_name
+            ...row,
+            missionId: row.mission_id ?? null,
+            fullName: row.full_name ?? '',
+            phone: row.phone ?? '',
+            photoURL: row.photo_url,
+            displayName: row.display_name
           } as any);
-          const isAdminUser = newProfile.role === 'admin' || user.email?.toLowerCase() === 'barbosma1@gmail.com';
-          setIsAdmin(isAdminUser);
+          setIsAdmin(row.role === 'admin');
           setShowProfileSetup(true);
         }
       }
@@ -762,6 +751,7 @@ export default function App() {
       .channel(`profile:${user.id}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'users', filter: `uid=eq.${user.id}` }, (payload) => {
         const updatedData = payload.new as any;
+        if (updatedData?.role) setIsAdmin(updatedData.role === 'admin');
         setProfile((prev: any) => ({
           ...prev,
           ...updatedData,
@@ -2253,6 +2243,28 @@ export default function App() {
               {isSignUp ? 'Já tem uma conta? Entre aqui' : 'Não tem uma conta? Cadastre-se'}
             </button>
           </motion.div>
+        </div>
+      </>
+    );
+  }
+
+  if (profile && profile.ativo === false && profile.role !== 'admin') {
+    return (
+      <>
+        <Toaster position="top-center" richColors />
+        <div className="min-h-screen bg-[#F5F5F0] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white rounded-[32px] p-10 shadow-xl text-center">
+            <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6 text-amber-600">
+              <Lock size={28} />
+            </div>
+            <h2 className="text-2xl font-serif text-[#1A1A1A] mb-3">Acesso desativado</h2>
+            <p className="text-[#5A5A40] mb-8">
+              Seu cadastro está inativo no cadastro central da Comunidade. Se isso for um engano, fale com o responsável da sua missão ou regional.
+            </p>
+            <button onClick={handleLogout} className="text-[#5A5A40] inline-flex items-center gap-2 hover:underline">
+              <LogOut size={18} /> Sair
+            </button>
+          </div>
         </div>
       </>
     );
