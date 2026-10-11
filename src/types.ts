@@ -7,7 +7,7 @@ export interface UserProfile {
   phone?: string;
   role: 'admin' | 'regional_coordinator' | 'mission_coordinator' | 'sector_coordinator' | 'user';
   funcao?: string | null;
-  area?: 'financeiro' | 'apostolico' | 'formativo' | null;
+  area?: 'financeiro' | 'apostolico' | 'formativo' | 'missionario' | null;
   regional?: string | null;
   wopMissionId?: string | null;
   ativo?: boolean;
