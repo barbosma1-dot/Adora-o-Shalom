@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, processLock } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
@@ -15,5 +15,9 @@ if (!supabaseUrl || !supabaseAnonKey) {
 
 // Initialize only if keys are present to avoid immediate crash
 export const supabase = (supabaseUrl && supabaseAnonKey && supabaseUrl.startsWith('https://')) 
-  ? createClient(supabaseUrl, supabaseAnonKey)
+  ? createClient(supabaseUrl, supabaseAnonKey, {
+      // Evita o erro "Lock broken by another request with the 'steal' option" (Web Locks do navegador,
+      // comum no PWA com várias consultas ao abrir): a fila de renovação do login passa a ser só dentro da aba.
+      auth: { lock: processLock },
+    })
   : null as any; 
