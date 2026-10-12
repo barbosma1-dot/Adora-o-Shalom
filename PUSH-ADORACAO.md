@@ -44,3 +44,15 @@ No app:
 - **iPhone:** só funciona com o app instalado na tela inicial (iOS 16.4 ou mais novo).
 - **Lembretes automáticos:** "Horário vago" e "Adoração hoje" são criados pelo próprio app, só quando alguém está com ele aberto. O push entrega o que já foi gravado, mas não cria esses avisos sozinho. Para eles saírem com todos os apps fechados, falta um agendamento no servidor (pg_cron). Posso fazer isso no próximo lote.
 - Se uma pessoa trocar de conta sem sair, a inscrição antiga fica no nome da conta anterior. Sair pelo botão "Sair" resolve.
+
+## Atualização: caminho mais curto (as chaves já estão prontas)
+Os valores estão em `PUSH-CHAVES-NAO-COMPARTILHAR.txt`. Faça só isto:
+1. **Supabase → SQL Editor:** abra o `PUSH_NOTIFICACOES.sql`, troque `SEU_PROJETO` e rode. Ele cria a tabela e o gatilho que chama a função, então o passo 5 do painel de webhooks não é mais necessário.
+2. **Edge Functions → Secrets:** cadastre os 4 segredos do arquivo de chaves.
+3. **Edge Functions:** publique `send-push` com o código de `supabase/functions/send-push/index.ts` e "Verify JWT" **desligado**.
+4. **Cloudflare Pages:** crie `VITE_VAPID_PUBLIC_KEY` e faça um novo deploy com os arquivos deste zip.
+5. No celular: abra o app, toque em "Ativar no Dispositivo" e rode o teste que está no fim do SQL.
+
+## Por que "nada acontece" sem isso
+- Os avisos "Horário vago" e "Adoração hoje" só são criados com o app aberto e só para horários dentro das próximas 6 horas (ou do dia). Horários de amanhã não geram nada ainda.
+- Sem os passos acima, o servidor não envia push para o aparelho.

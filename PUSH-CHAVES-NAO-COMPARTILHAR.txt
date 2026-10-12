@@ -1,0 +1,10 @@
+Chaves do push da Adoração Sh. Não coloque no GitHub nem mande para outras pessoas.
+
+Segredos da função (Supabase > Edge Functions > Secrets):
+VAPID_PUBLIC_KEY  = BF2AyVMVZecnrC5OE0Vtz6NWUhC8cDkkoxqL15SIRhIH5xvobA7UsGvDKmqj2m4_7Jk6iXqaN8tRMFUrCVMLz5s
+VAPID_PRIVATE_KEY = zcuXQgiCNU1TjHVdzNWKpsn7ZtOjxNt2FgFMuViRxJQ
+VAPID_SUBJECT     = mailto:barbosma8@gmail.com
+PUSH_WEBHOOK_SECRET = b8ea2488f4476be7674ac94e24372834f9576ef30428df02
+
+Cloudflare Pages (variável de build):
+VITE_VAPID_PUBLIC_KEY = BF2AyVMVZecnrC5OE0Vtz6NWUhC8cDkkoxqL15SIRhIH5xvobA7UsGvDKmqj2m4_7Jk6iXqaN8tRMFUrCVMLz5s
