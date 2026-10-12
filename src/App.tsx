@@ -113,6 +113,22 @@ const getGoogleCalendarLink = (slot: ScheduleSlot) => {
   return `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${dates}&details=${encodeURIComponent(details)}`;
 };
 
+const getGoogleData = (u: any) => {
+  const gid = u?.identities?.find((i: any) => i.provider === 'google');
+  const meta = u?.user_metadata || {};
+  const idData = gid?.identity_data || {};
+  return {
+    hasGoogle: !!gid || u?.app_metadata?.provider === 'google',
+    name: String(meta.full_name || meta.name || idData.full_name || idData.name || '').trim(),
+    photo: String(meta.avatar_url || meta.picture || idData.avatar_url || idData.picture || '').trim(),
+  };
+};
+
+const isPlaceholderName = (name?: string | null, email?: string | null): boolean => {
+  const n = String(name || '').trim().toLowerCase();
+  return !n || n === 'nome' || n === 'usuário' || n === 'usuario' || n === 'novo usuário' || n === String(email || '').split('@')[0].toLowerCase();
+};
+
 export default function App() {
   const [user, setUser] = useState<SupabaseUser | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -698,6 +714,21 @@ export default function App() {
       }
 
       if (data) {
+        // Login Google: preenche SOMENTE o que estiver vazio (nunca sobrescreve nome/foto já definidos)
+        try {
+          const g = getGoogleData(user);
+          if (g.hasGoogle) {
+            const patch: Record<string, string> = {};
+            if (g.photo && !String(data.photo_url || '').trim()) patch.photo_url = g.photo;
+            if (g.name && isPlaceholderName(data.display_name, data.email || user.email)) patch.display_name = g.name;
+            if (Object.keys(patch).length) {
+              const { error: gErr } = await supabase.from('users').update(patch).eq('uid', user.id);
+              if (!gErr) Object.assign(data, patch);
+            }
+          }
+        } catch (e) {
+          console.error('Não foi possível preencher o perfil com os dados do Google:', e);
+        }
         const userData = {
           ...data,
           missionId: data.mission_id,
@@ -715,9 +746,9 @@ export default function App() {
         // New user: o banco decide o nível (admin só se o e-mail estiver em adoracao_admin_emails)
         const newProfile: any = {
           uid: user.id,
-          display_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'Usuário',
+          display_name: getGoogleData(user).name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Usuário',
           email: user.email || '',
-          photo_url: user.user_metadata?.avatar_url || '',
+          photo_url: getGoogleData(user).photo || user.user_metadata?.avatar_url || '',
           status: 'active'
         };
 
@@ -2479,7 +2510,7 @@ export default function App() {
                 <span className="text-sm font-medium">{profile?.displayName}</span>
                 <span className="text-[10px] uppercase tracking-widest text-[#9A6F08]">{profile?.role}</span>
               </div>
-              <img 
+              <img referrerPolicy="no-referrer" 
                 src={profile?.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.displayName || 'U')}&background=9A6F08&color=fff`} 
                 className="w-10 h-10 rounded-full border-2 border-[#9A6F08] object-cover" 
                 alt="Profile" 
@@ -2779,7 +2810,7 @@ export default function App() {
                         className="cursor-pointer relative"
                         onClick={() => document.getElementById('profile-upload')?.click()}
                       >
-                        <img 
+                        <img referrerPolicy="no-referrer" 
                           src={profile?.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.displayName || 'U')}&background=9A6F08&color=fff`} 
                           className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-[#9A6F08] shadow-lg mb-4 object-cover" 
                           alt="Profile" 
@@ -2820,6 +2851,27 @@ export default function App() {
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-serif font-bold text-center">{profile?.displayName}</h2>
                     <p className="text-[#9A6F08] uppercase tracking-widest text-[10px] sm:text-xs font-bold mt-2">{profile?.role}</p>
+                    {getGoogleData(user).hasGoogle && (getGoogleData(user).name || getGoogleData(user).photo) && (
+                      <button
+                        type="button"
+                        className="sh-btn sh-btn-secondary mt-4"
+                        onClick={async () => {
+                          if (!user) return;
+                          const g = getGoogleData(user);
+                          const patch: Record<string, string> = {};
+                          if (g.name) patch.display_name = g.name;
+                          if (g.photo) patch.photo_url = g.photo;
+                          const { error } = await supabase.from('users').update(patch).eq('uid', user.id);
+                          if (error) { handleSupabaseError(error, 'update', `users/${user.id}`); return; }
+                          setProfile((prev: any) => prev ? { ...prev, ...(g.name ? { displayName: g.name } : {}), ...(g.photo ? { photoURL: g.photo } : {}) } : prev);
+                          const nameInput = document.querySelector('input[name="displayName"]') as HTMLInputElement | null;
+                          if (nameInput && g.name) nameInput.value = g.name;
+                          toast.success('Nome e foto atualizados com os da sua conta Google.');
+                        }}
+                      >
+                        Usar nome e foto da minha conta Google
+                      </button>
+                    )}
                   </div>
 
                   <form onSubmit={async (e) => {
@@ -3885,7 +3937,7 @@ export default function App() {
                     missionMembers.map(member => (
                       <div key={member.uid} className="bg-white rounded-2xl p-6 border border-[#E9DDBE] shadow-sm flex items-center justify-between">
                         <div className="flex items-center gap-4">
-                          <img 
+                          <img referrerPolicy="no-referrer" 
                             src={member.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.displayName || 'U')}&background=9A6F08&color=fff`} 
                             className="w-12 h-12 rounded-full border-2 border-[#9A6F08] object-cover" 
                             alt={member.displayName} 
@@ -4670,7 +4722,7 @@ export default function App() {
                   <div className="flex flex-col items-center text-center">
                     <div className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center text-3xl font-serif font-bold mb-4 border-4 border-white/30 overflow-hidden">
                       {displayInfo.photoURL ? (
-                        <img src={displayInfo.photoURL} className="w-full h-full object-cover" alt={displayInfo.displayName} />
+                        <img referrerPolicy="no-referrer" src={displayInfo.photoURL} className="w-full h-full object-cover" alt={displayInfo.displayName} />
                       ) : (
                         displayInfo.displayName.charAt(0)
                       )}
@@ -4892,7 +4944,7 @@ const SlotCard: React.FC<{
                         title={p.displayName}
                       >
                         {p.photoURL ? (
-                          <img src={p.photoURL} className="w-full h-full object-cover" alt={p.displayName} />
+                          <img referrerPolicy="no-referrer" src={p.photoURL} className="w-full h-full object-cover" alt={p.displayName} />
                         ) : (
                           p.displayName.charAt(0)
                         )}
