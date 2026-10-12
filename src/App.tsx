@@ -46,6 +46,16 @@ function handleSupabaseError(error: any, operationType: string, path: string | n
   toast.error(`Erro no banco de dados (${operationType}): ${error.message || 'Erro desconhecido'}`);
 }
 
+// A coluna notifications.id do banco é uuid. Para o aviso automático não duplicar, o id é derivado
+// sempre da mesma chave (ex.: "reminder_<horário>_<data>") — mesmo texto, mesmo uuid.
+const notificationUuid = async (key: string): Promise<string> => {
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(`adoracao-sh:${key}`))).slice(0, 16);
+  bytes[6] = (bytes[6] & 0x0f) | 0x50;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const h = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+};
+
 // Mostra a notificação no aparelho (via service worker; `tag` evita duplicar com o push)
 const showLocalNotification = (title: string, options?: NotificationOptions) => { void showDeviceNotification(title, options); };
 
@@ -271,7 +281,7 @@ export default function App() {
             const recipients = new Set([...(mission.responsible_ids || []), ...adminIds]);
 
             for (const recipientId of recipients) {
-              const notificationId = `vacant_${slot.id}_${recipientId}`;
+              const notificationId = await notificationUuid(`vacant_${slot.id}_${recipientId}`);
               
               // Check if notification already exists
               const { data: existing } = await supabase
@@ -403,7 +413,7 @@ export default function App() {
         const slotTime = slot.startTime.seconds ? new Date(slot.startTime.seconds * 1000) : new Date(slot.startTime as any);
         const timeStr = format(slotTime, "HH:mm", { locale: ptBR });
         const dateStr = format(slotTime, "yyyy-MM-dd");
-        const notificationId = `reminder_${slot.id}_${dateStr}`;
+        const notificationId = await notificationUuid(`reminder_${slot.id}_${dateStr}`);
 
         try {
           const { data: existing } = await supabase
