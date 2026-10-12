@@ -1,4 +1,5 @@
-import { ThemeToggle, GoogleLogin } from './kit';
+import { ThemeToggle, GoogleLogin, LogoMenuButton, Modal, ModalActions } from './kit';
+import { ADORACAO_LOGO_ROUND } from './brand';
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from './lib/supabase';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
@@ -19,7 +20,6 @@ import {
   Phone,
   CheckCircle2,
   XCircle,
-  Menu,
   X,
   AlertTriangle,
   Database,
@@ -349,7 +349,6 @@ export default function App() {
   };
   const [selectedParticipant, setSelectedParticipant] = useState<{ participant: Participant, slot: ScheduleSlot } | null>(null);
   const [currentTime, setCurrentTime] = useState(new Date());
-  const sidebarRef = useRef<HTMLDivElement>(null);
 
   // Update current time every minute to keep queries fresh
   useEffect(() => {
@@ -359,16 +358,7 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
-  // Close sidebar on click outside (mobile)
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (isMenuOpen && sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
-        setIsMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isMenuOpen]);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [view, setView] = useState<'missions' | 'schedule' | 'admin' | 'members' | 'profile' | 'my-slots' | 'all-adorations' | 'notifications'>('schedule');
   const [selectedAdorationName, setSelectedAdorationName] = useState<string | null>(null);
   const [allUsers, setAllUsers] = useState<UserProfile[]>([]);
@@ -2489,14 +2479,16 @@ export default function App() {
       <header className="bg-white border-b border-[#E9DDBE] sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <button 
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden p-2 hover:bg-[#FBF6E9] rounded-full transition-colors"
-            >
-              {isMenuOpen ? <X /> : <Menu />}
-            </button>
+            <LogoMenuButton
+              src={ADORACAO_LOGO_ROUND}
+              alt="Adoração Sh"
+              expanded={isMenuOpen || !sidebarCollapsed}
+              onClick={() => {
+                if (window.matchMedia('(min-width: 1024px)').matches) setSidebarCollapsed(c => !c);
+                else setIsMenuOpen(o => !o);
+              }}
+            />
             <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="Adoração Sh" className="w-10 h-10 rounded-xl" />
               <h1 className="text-xl font-serif font-bold tracking-tight">Adoração Sh</h1>
             </div>
           </div>
@@ -2536,10 +2528,10 @@ export default function App() {
 
         {/* Sidebar */}
         <aside 
-          ref={sidebarRef}
           className={cn(
             "fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E9DDBE] transform transition-transform duration-300 lg:relative lg:translate-x-0 overflow-y-auto flex flex-col h-full",
-            isMenuOpen ? "translate-x-0" : "-translate-x-full"
+            isMenuOpen ? "translate-x-0" : "-translate-x-full",
+            sidebarCollapsed && "lg:hidden"
           )}
         >
           <div className="p-6 space-y-2 mt-20 lg:mt-0 flex-1">
@@ -3973,23 +3965,31 @@ export default function App() {
       </div>
 
       {/* Modals */}
-      <AnimatePresence>
+      <>
         {isMissionModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMissionModalOpen(false)}
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl"
-            >
-              <h3 className="text-2xl font-serif mb-6">{editingMissionId ? 'Editar Missão' : 'Nova Missão'}</h3>
+          <Modal
+            open
+            onClose={() => setIsMissionModalOpen(false)}
+            title={editingMissionId ? 'Editar Missão' : 'Nova Missão'}
+            footer={
+              <ModalActions
+                onCancel={() => setIsMissionModalOpen(false)}
+                loading={isSubmitting}
+                confirmLabel={editingMissionId ? 'Salvar' : 'Criar'}
+                onConfirm={async () => {
+                        if (newMissionData.name) {
+                          if (editingMissionId) {
+                            await updateMission(editingMissionId, newMissionData.name, newMissionData.description);
+                          } else {
+                            await createMission(newMissionData.name, newMissionData.description);
+                          }
+                          setIsMissionModalOpen(false);
+                          setNewMissionData({ name: '', description: '' });
+                        }
+                      }}
+              />
+            }
+          >
               <div className="space-y-6">
                 <div>
                   <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Nome</label>
@@ -4010,34 +4010,8 @@ export default function App() {
                     rows={3}
                   />
                 </div>
-                <div className="flex gap-4 pt-4">
-                  <button 
-                    onClick={() => setIsMissionModalOpen(false)}
-                    className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
-                  >
-                    Cancelar
-                  </button>
-                    <button 
-                      disabled={isSubmitting}
-                      onClick={async () => {
-                        if (newMissionData.name) {
-                          if (editingMissionId) {
-                            await updateMission(editingMissionId, newMissionData.name, newMissionData.description);
-                          } else {
-                            await createMission(newMissionData.name, newMissionData.description);
-                          }
-                          setIsMissionModalOpen(false);
-                          setNewMissionData({ name: '', description: '' });
-                        }
-                      }}
-                      className="flex-1 py-3 rounded-full bg-[#9A6F08] text-white font-medium hover:bg-[#7F5A05] transition-colors disabled:opacity-50"
-                    >
-                      {isSubmitting ? 'Processando...' : (editingMissionId ? 'Salvar' : 'Criar')}
-                    </button>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+</div>
+          </Modal>
         )}
 
         {isGroupEditModalOpen && (() => {
@@ -4048,21 +4022,32 @@ export default function App() {
           const isPerpetualLike = isMultiSlot && !allSameTime;
 
           return (
-            <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setIsGroupEditModalOpen(false)}
-                className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-              />
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto"
-              >
-                <h3 className="text-2xl font-serif mb-6">Editar Adoração</h3>
+            <Modal
+              open
+              onClose={() => setIsGroupEditModalOpen(false)}
+              title="Editar Adoração"
+              footer={
+                <ModalActions
+                  onCancel={() => setIsGroupEditModalOpen(false)}
+                  confirmLabel="Salvar"
+                  onConfirm={async () => {
+                        if (groupEditName && selectedMission) {
+                          await updateSlotGroup(
+                            selectedMission.id, 
+                            originalGroupName, 
+                            groupEditName,
+                            groupEditStartDate,
+                            groupEditStartTime,
+                            groupEditEndDate,
+                            groupEditEndTime,
+                            groupEditIsPerpetual
+                          );
+                          setIsGroupEditModalOpen(false);
+                        }
+                      }}
+                />
+              }
+            >
                 <div className="text-sm text-[#9A6F08] mb-6 space-y-2">
                   <p>Você está editando a adoração <strong>{originalGroupName}</strong>.</p>
                   {isMultiSlot && (
@@ -4165,142 +4150,107 @@ export default function App() {
                       </div>
                     )}
                   </div>
-
-                  <div className="flex gap-4 pt-4">
-                    <button 
-                      onClick={() => setIsGroupEditModalOpen(false)}
-                      className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
-                    >
-                      Cancelar
-                    </button>
-                    <button 
-                      onClick={async () => {
-                        if (groupEditName && selectedMission) {
-                          await updateSlotGroup(
-                            selectedMission.id, 
-                            originalGroupName, 
-                            groupEditName,
-                            groupEditStartDate,
-                            groupEditStartTime,
-                            groupEditEndDate,
-                            groupEditEndTime,
-                            groupEditIsPerpetual
-                          );
-                          setIsGroupEditModalOpen(false);
-                        }
-                      }}
-                      className="flex-1 py-3 rounded-full bg-[#9A6F08] text-white font-medium hover:bg-[#7F5A05] transition-colors"
-                    >
-                      Salvar
-                    </button>
-                  </div>
                 </div>
-              </motion.div>
-            </div>
+            </Modal>
           );
         })()}
 
         {isDeleteConfirmOpen && groupToDelete && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-6">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsDeleteConfirmOpen(false)}
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl"
-            >
-              <h3 className="text-2xl font-serif mb-4">Excluir Adoração</h3>
-              <p className="text-sm text-[#9A6F08] mb-8">
-                Tem certeza que deseja excluir todos os <strong>{slots.filter(s => (s.name || 'Adoração Sem Nome') === groupToDelete).length}</strong> horários do grupo <strong>{groupToDelete}</strong>?
-                <br /><br />
-                Esta ação não pode ser desfeita.
-              </p>
-              <div className="flex gap-4">
-                <button 
-                  onClick={() => setIsDeleteConfirmOpen(false)}
-                  className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
-                >
-                  Cancelar
-                </button>
-                <button 
-                  onClick={async () => {
+          <Modal
+            open
+            onClose={() => setIsDeleteConfirmOpen(false)}
+            title="Excluir Adoração"
+            footer={
+              <ModalActions
+                onCancel={() => setIsDeleteConfirmOpen(false)}
+                danger
+                confirmLabel="Excluir"
+                onConfirm={async () => {
                     if (selectedMission && groupToDelete) {
                       await deleteSlotGroup(selectedMission.id, groupToDelete);
                       setIsDeleteConfirmOpen(false);
                       setGroupToDelete(null);
                     }
                   }}
-                  className="flex-1 py-3 rounded-full bg-red-500 text-white font-medium hover:bg-red-600 transition-colors"
-                >
-                  Excluir
-                </button>
-              </div>
-            </motion.div>
-          </div>
+              />
+            }
+          >
+            <p className="text-sm text-[#9A6F08] ">
+                Tem certeza que deseja excluir todos os <strong>{slots.filter(s => (s.name || 'Adoração Sem Nome') === groupToDelete).length}</strong> horários do grupo <strong>{groupToDelete}</strong>?
+                <br /><br />
+                Esta ação não pode ser desfeita.
+              </p>
+          </Modal>
         )}
 
         {isSingleDeleteConfirmOpen && slotToDelete && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-6">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsSingleDeleteConfirmOpen(false)}
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl"
-            >
-              <h3 className="text-2xl font-serif mb-4">Excluir Horário</h3>
-              <p className="text-sm text-[#9A6F08] mb-8">
+          <Modal
+            open
+            onClose={() => setIsSingleDeleteConfirmOpen(false)}
+            title="Excluir Horário"
+            footer={
+              <ModalActions
+                onCancel={() => setIsSingleDeleteConfirmOpen(false)}
+                danger
+                confirmLabel="Excluir"
+                onConfirm={confirmDeleteSlot}
+              />
+            }
+          >
+            <p className="text-sm text-[#9A6F08] ">
                 Tem certeza que deseja excluir este horário?
                 <br /><br />
                 Esta ação não pode ser desfeita.
               </p>
-              <div className="flex gap-4">
-                <button 
-                  onClick={() => setIsSingleDeleteConfirmOpen(false)}
-                  className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
-                >
-                  Cancelar
-                </button>
-                <button 
-                  onClick={confirmDeleteSlot}
-                  className="flex-1 py-3 rounded-full bg-red-500 text-white font-medium hover:bg-red-600 transition-colors"
-                >
-                  Excluir
-                </button>
-              </div>
-            </motion.div>
-          </div>
+          </Modal>
         )}
 
         {isRecurringConfirmOpen && recurringAction && (
-          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="bg-white rounded-[32px] p-8 w-full max-w-sm shadow-2xl text-center"
-            >
-              <div className="w-16 h-16 bg-[#9A6F08]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Calendar className="text-[#9A6F08]" size={32} />
-              </div>
-              <h3 className="text-xl font-serif font-bold mb-4">Horário Recorrente</h3>
-              <p className="text-[#9A6F08] text-sm mb-8">
-                Este horário faz parte de uma série semanal. Deseja aplicar esta ação apenas a este horário ou a todos os próximos horários desta série?
-              </p>
-              <div className="space-y-3">
-                <button 
+          <Modal
+            open
+            onClose={() => {
+              setIsRecurringConfirmOpen(false);
+              setRecurringAction(null);
+            }}
+            title="Horário Recorrente"
+            footer={
+              <>
+                <button
+                  type="button"
+                  className="sh-btn sh-btn-secondary"
+                  onClick={() => {
+                    setIsRecurringConfirmOpen(false);
+                    setRecurringAction(null);
+                  }}
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  className="sh-btn sh-btn-secondary"
+                  onClick={async () => {
+                    if (!supabase) return;
+                    const { type, slot, updates, userIdToLeave } = recurringAction;
+                    if (type === 'update') await updateSlot(selectedMission!.id, slot.id, updates, false);
+                    if (type === 'delete') {
+                      const { error } = await supabase.from('adoration_slots').delete().eq('id', slot.id);
+                      if (error) {
+                        toast.error('Erro ao excluir horário.');
+                        return;
+                      }
+                      toast.success('Horário excluído!');
+                    }
+                    if (type === 'join') await joinSlot(slot, selectedMission!.id, false);
+                    if (type === 'leave') await leaveSlot(slot, selectedMission!.id, false, userIdToLeave);
+                    setIsRecurringConfirmOpen(false);
+                    setRecurringAction(null);
+                  }}
+                >
+                  Apenas este
+                </button>
+                <button
+                  type="button"
+                  className="sh-btn sh-btn-primary"
                   onClick={async () => {
                     if (!supabase) return;
                     const { type, slot, updates, userIdToLeave } = recurringAction;
@@ -4335,63 +4285,95 @@ export default function App() {
                     setIsRecurringConfirmOpen(false);
                     setRecurringAction(null);
                   }}
-                  className="w-full py-3 rounded-full bg-[#9A6F08] text-white font-medium hover:bg-[#7F5A05] transition-colors"
                 >
                   Todos os próximos
                 </button>
-                <button 
-                  onClick={async () => {
-                    if (!supabase) return;
-                    const { type, slot, updates, userIdToLeave } = recurringAction;
-                    if (type === 'update') await updateSlot(selectedMission!.id, slot.id, updates, false);
-                    if (type === 'delete') {
-                      const { error } = await supabase.from('adoration_slots').delete().eq('id', slot.id);
-                      if (error) {
-                        toast.error('Erro ao excluir horário.');
-                        return;
-                      }
-                      toast.success('Horário excluído!');
-                    }
-                    if (type === 'join') await joinSlot(slot, selectedMission!.id, false);
-                    if (type === 'leave') await leaveSlot(slot, selectedMission!.id, false, userIdToLeave);
-                    setIsRecurringConfirmOpen(false);
-                    setRecurringAction(null);
-                  }}
-                  className="w-full py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
-                >
-                  Apenas este
-                </button>
-                <button 
-                  onClick={() => {
-                    setIsRecurringConfirmOpen(false);
-                    setRecurringAction(null);
-                  }}
-                  className="w-full py-2 text-sm text-gray-500 hover:text-gray-700"
-                >
-                  Cancelar
-                </button>
-              </div>
-            </motion.div>
-          </div>
+              </>
+            }
+          >
+              <p className="text-[#9A6F08] text-sm mt-1 ">
+                Este horário faz parte de uma série semanal. Deseja aplicar esta ação apenas a este horário ou a todos os próximos horários desta série?
+              </p>
+          </Modal>
         )}
 
         {isSlotModalOpen && selectedMission && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsSlotModalOpen(false)}
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative bg-white rounded-[32px] p-10 w-full max-w-md shadow-2xl overflow-y-auto max-h-[90vh]"
-            >
-              <h3 className="text-2xl font-serif mb-2">{editingSlotId ? 'Editar Adoração' : 'Nova Adoração'}</h3>
-              <p className="text-[#9A6F08] text-sm mb-6 italic">{selectedMission.name}</p>
+          <Modal
+            open
+            onClose={() => setIsSlotModalOpen(false)}
+            title={editingSlotId ? 'Editar Adoração' : 'Nova Adoração'}
+            footer={
+              <ModalActions
+                onCancel={() => setIsSlotModalOpen(false)}
+                confirmLabel={editingSlotId ? 'Salvar Alterações' : (newSlotData.isWeekly ? 'Criar Escala Semanal' : 'Adicionar')}
+                onConfirm={async () => {
+                      if (!selectedMission) return;
+                      if (!newSlotData.name) {
+                        toast.error('Por favor, dê um nome para a adoração.');
+                        return;
+                      }
+
+                      if (editingSlotId) {
+                        const start = new Date(`${newSlotData.startDate}T${newSlotData.startTime}`);
+                        let end = null;
+                        if (!newSlotData.isWeekly) {
+                          end = new Date(`${newSlotData.endDate}T${newSlotData.endTime}`);
+                        }
+
+                        await updateSlot(selectedMission.id, editingSlotId, {
+                          name: newSlotData.name,
+                          startTime: start,
+                          endTime: end,
+                          isMass: newSlotData.isMass,
+                          isCancelled: newSlotData.isCancelled
+                        }, newSlotData.applyToFuture, newSlotData.makePerpetual);
+                        setIsSlotModalOpen(false);
+                        return;
+                      }
+
+                      if (newSlotData.isPerpetual) {
+                        await createPerpetualSlots(
+                          selectedMission.id, 
+                          newSlotData.name, 
+                          newSlotData.startDate, 
+                          newSlotData.startTime
+                        );
+                        setIsSlotModalOpen(false);
+                        return;
+                      }
+
+                      if (newSlotData.isWeekly) {
+                        if (newSlotData.selectedDays.length === 0) {
+                          toast.error('Selecione pelo menos um dia da semana.');
+                          return;
+                        }
+                        await createWeeklySlots(
+                          selectedMission.id, 
+                          newSlotData.name, 
+                          newSlotData.startTime,
+                          newSlotData.endTime,
+                          newSlotData.selectedDays,
+                          newSlotData.weeklyParticipants
+                        );
+                        setIsSlotModalOpen(false);
+                        setNewSlotData(prev => ({ ...prev, name: '', isMass: false, isCancelled: false, isWeekly: false, selectedDays: [], weeklyParticipants: [] }));
+                      } else {
+                        const start = new Date(`${newSlotData.startDate}T${newSlotData.startTime}`);
+                        const end = new Date(`${newSlotData.endDate}T${newSlotData.endTime}`);
+                        
+                        if (!isNaN(start.getTime()) && !isNaN(end.getTime())) {
+                          await createSlot(selectedMission.id, newSlotData.name, start, end, newSlotData.isMass, newSlotData.isCancelled);
+                          setIsSlotModalOpen(false);
+                          setNewSlotData(prev => ({ ...prev, name: '', isMass: false, isCancelled: false, isWeekly: false }));
+                        } else {
+                          toast.error('Por favor, preencha as das e horários corretamente.');
+                        }
+                      }
+                    }}
+              />
+            }
+          >
+              <p className="text-[#9A6F08] text-sm mb-4 italic">{selectedMission.name}</p>
               <div className="space-y-6">
                 <div>
                   <label className="block text-xs uppercase tracking-widest text-[#9A6F08] font-bold mb-2">Nome da Adoração</label>
@@ -4606,93 +4588,14 @@ export default function App() {
                     )}
                   </>
                 )}
-
-                <div className="flex gap-4 pt-4">
-                  <button 
-                    onClick={() => setIsSlotModalOpen(false)}
-                    className="flex-1 py-3 rounded-full border-2 border-[#9A6F08] text-[#9A6F08] font-medium hover:bg-[#FBF6E9] transition-colors"
-                  >
-                    Cancelar
-                  </button>
-                  <button 
-                    onClick={async () => {
-                      if (!selectedMission) return;
-                      if (!newSlotData.name) {
-                        toast.error('Por favor, dê um nome para a adoração.');
-                        return;
-                      }
-
-                      if (editingSlotId) {
-                        const start = new Date(`${newSlotData.startDate}T${newSlotData.startTime}`);
-                        let end = null;
-                        if (!newSlotData.isWeekly) {
-                          end = new Date(`${newSlotData.endDate}T${newSlotData.endTime}`);
-                        }
-
-                        await updateSlot(selectedMission.id, editingSlotId, {
-                          name: newSlotData.name,
-                          startTime: start,
-                          endTime: end,
-                          isMass: newSlotData.isMass,
-                          isCancelled: newSlotData.isCancelled
-                        }, newSlotData.applyToFuture, newSlotData.makePerpetual);
-                        setIsSlotModalOpen(false);
-                        return;
-                      }
-
-                      if (newSlotData.isPerpetual) {
-                        await createPerpetualSlots(
-                          selectedMission.id, 
-                          newSlotData.name, 
-                          newSlotData.startDate, 
-                          newSlotData.startTime
-                        );
-                        setIsSlotModalOpen(false);
-                        return;
-                      }
-
-                      if (newSlotData.isWeekly) {
-                        if (newSlotData.selectedDays.length === 0) {
-                          toast.error('Selecione pelo menos um dia da semana.');
-                          return;
-                        }
-                        await createWeeklySlots(
-                          selectedMission.id, 
-                          newSlotData.name, 
-                          newSlotData.startTime,
-                          newSlotData.endTime,
-                          newSlotData.selectedDays,
-                          newSlotData.weeklyParticipants
-                        );
-                        setIsSlotModalOpen(false);
-                        setNewSlotData(prev => ({ ...prev, name: '', isMass: false, isCancelled: false, isWeekly: false, selectedDays: [], weeklyParticipants: [] }));
-                      } else {
-                        const start = new Date(`${newSlotData.startDate}T${newSlotData.startTime}`);
-                        const end = new Date(`${newSlotData.endDate}T${newSlotData.endTime}`);
-                        
-                        if (!isNaN(start.getTime()) && !isNaN(end.getTime())) {
-                          await createSlot(selectedMission.id, newSlotData.name, start, end, newSlotData.isMass, newSlotData.isCancelled);
-                          setIsSlotModalOpen(false);
-                          setNewSlotData(prev => ({ ...prev, name: '', isMass: false, isCancelled: false, isWeekly: false }));
-                        } else {
-                          toast.error('Por favor, preencha as das e horários corretamente.');
-                        }
-                      }
-                    }}
-                    className="flex-1 py-3 rounded-full bg-[#9A6F08] text-white font-medium hover:bg-[#7F5A05] transition-colors"
-                  >
-                    {editingSlotId ? 'Salvar Alterações' : (newSlotData.isWeekly ? 'Criar Escala Semanal' : 'Adicionar')}
-                  </button>
-                </div>
               </div>
-            </motion.div>
-          </div>
+          </Modal>
         )}
 
-      </AnimatePresence>
+      </>
 
       {/* Participant Details Modal */}
-      <AnimatePresence>
+      <>
         {selectedParticipant && (() => {
           const { participant, slot } = selectedParticipant;
           // Look up current user info for admin/responsible/members
@@ -4705,58 +4608,18 @@ export default function App() {
           const canRemove = isAdmin || isResponsibleForThisMission;
 
           return (
-            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm overflow-y-auto">
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className="bg-white rounded-[32px] w-full max-w-md overflow-hidden shadow-2xl my-auto"
-              >
-                <div className="bg-[#9A6F08] p-8 text-white relative">
-                  <button 
-                    onClick={() => setSelectedParticipant(null)}
-                    className="absolute top-6 right-6 p-2 hover:bg-white/10 rounded-full transition-colors"
-                  >
-                    <X size={20} />
-                  </button>
-                  <div className="flex flex-col items-center text-center">
-                    <div className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center text-3xl font-serif font-bold mb-4 border-4 border-white/30 overflow-hidden">
-                      {displayInfo.photoURL ? (
-                        <img referrerPolicy="no-referrer" src={displayInfo.photoURL} className="w-full h-full object-cover" alt={displayInfo.displayName} />
-                      ) : (
-                        displayInfo.displayName.charAt(0)
-                      )}
-                    </div>
-                    <h3 className="text-2xl font-serif font-bold">{displayInfo.displayName}</h3>
-                    {displayInfo.fullName && displayInfo.fullName !== displayInfo.displayName && (
-                      <p className="text-white/60 text-xs mt-1">{displayInfo.fullName}</p>
-                    )}
-                    <p className="text-white/70 text-sm mt-1">{displayInfo.engagement || 'Visitante'}</p>
-                  </div>
-                </div>
-                
-                <div className="p-8 space-y-6">
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="space-y-1">
-                      <p className="text-[10px] uppercase tracking-widest text-[#9A6F08] font-bold opacity-60">Telefone</p>
-                      <div className="flex items-center gap-2 text-[#2A2112]">
-                        <Phone size={14} className="text-[#9A6F08]" />
-                        <span className="font-medium">{displayInfo.phone || 'Não informado'}</span>
-                      </div>
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-[10px] uppercase tracking-widest text-[#9A6F08] font-bold opacity-60">Nível Formativo</p>
-                      <div className="flex items-center gap-2 text-[#2A2112]">
-                        <Shield size={14} className="text-[#9A6F08]" />
-                        <span className="font-medium">{displayInfo.formativeLevel || 'N/A'}</span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="pt-4 space-y-3">
-                    {canRemove && participant.uid !== user?.id && (
-                      <button 
-                        onClick={() => {
+            <Modal
+              open
+              onClose={() => setSelectedParticipant(null)}
+              title={displayInfo.displayName}
+              footer={
+                <>
+                  {canRemove && participant.uid !== user?.id && (
+                    <div className="sh-modal-extra">
+                      <button
+                        type="button"
+                        className="sh-btn sh-btn-danger"
+                                                onClick={() => {
                           if (slot.seriesId && slot.type === 'weekly') {
                             setRecurringAction({ type: 'leave', slot, userIdToLeave: participant.uid });
                             setIsRecurringConfirmOpen(true);
@@ -4765,25 +4628,51 @@ export default function App() {
                           }
                           setSelectedParticipant(null);
                         }}
-                        className="w-full bg-red-50 text-red-700 py-4 rounded-full font-bold hover:bg-red-100 transition-colors flex items-center justify-center gap-2"
                       >
-                        <Trash2 size={18} />
+                        <Trash2 size={16} />
                         Remover da Escala
                       </button>
-                    )}
-                    <button 
-                      onClick={() => setSelectedParticipant(null)}
-                      className="w-full bg-[#FBF6E9] text-[#9A6F08] py-4 rounded-full font-bold hover:bg-[#E9DDBE] transition-colors"
-                    >
-                      Fechar
-                    </button>
+                    </div>
+                  )}
+                  <button type="button" className="sh-btn sh-btn-primary" onClick={() => setSelectedParticipant(null)}>
+                    Fechar
+                  </button>
+                </>
+              }
+            >
+              <div className="flex flex-col items-center text-center mb-6">
+                <div className="w-24 h-24 bg-[#9A6F08]/15 text-[#9A6F08] rounded-full flex items-center justify-center text-3xl font-serif font-bold mb-3 border-4 border-[#9A6F08]/30 overflow-hidden">
+                  {displayInfo.photoURL ? (
+                    <img referrerPolicy="no-referrer" src={displayInfo.photoURL} className="w-full h-full object-cover" alt={displayInfo.displayName} />
+                  ) : (
+                    displayInfo.displayName.charAt(0)
+                  )}
+                </div>
+                {displayInfo.fullName && displayInfo.fullName !== displayInfo.displayName && (
+                  <p className="text-[#9A6F08]/70 text-xs">{displayInfo.fullName}</p>
+                )}
+                <p className="text-[#9A6F08] text-sm mt-1">{displayInfo.engagement || 'Visitante'}</p>
+              </div>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase tracking-widest text-[#9A6F08] font-bold opacity-60">Telefone</p>
+                  <div className="flex items-center gap-2 text-[#2A2112]">
+                    <Phone size={14} className="text-[#9A6F08]" />
+                    <span className="font-medium">{displayInfo.phone || 'Não informado'}</span>
                   </div>
                 </div>
-              </motion.div>
-            </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase tracking-widest text-[#9A6F08] font-bold opacity-60">Nível Formativo</p>
+                  <div className="flex items-center gap-2 text-[#2A2112]">
+                    <Shield size={14} className="text-[#9A6F08]" />
+                    <span className="font-medium">{displayInfo.formativeLevel || 'N/A'}</span>
+                  </div>
+                </div>
+              </div>
+            </Modal>
           );
         })()}
-      </AnimatePresence>
+      </>
     </div>
     </>
   );

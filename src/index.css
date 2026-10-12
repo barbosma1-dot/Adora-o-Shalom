@@ -15,3 +15,17 @@ body {
 /* Identidade do app para o kit de padronização (cores próprias de cada app) */
 :root { --sh-primary: #9A6F08; --sh-on-primary: #ffffff; }
 :root[data-theme="dark"] { --sh-primary: #D4A024; --sh-on-primary: #1f1500; }
+
+/* ---- Escuro: paleta própria da Adoração (creme / marrom / dourado) ---- */
+:root[data-theme="dark"] [class~="min-h-screen"][class~="bg-[#FBF6E9]"] { background-color: var(--sh-bg); }
+:root[data-theme="dark"] [class~="bg-[#FBF6E9]"],
+:root[data-theme="dark"] [class~="bg-[#FAF9F6]"],
+:root[data-theme="dark"] [class~="hover:bg-[#FBF6E9]"]:hover { background-color: var(--sh-surface-2); }
+:root[data-theme="dark"] [class~="bg-[#E9DDBE]"] { background-color: var(--sh-border); }
+:root[data-theme="dark"] [class~="border-[#E9DDBE]"] { border-color: var(--sh-border); }
+:root[data-theme="dark"] [class~="text-[#E9DDBE]"] { color: var(--sh-text-muted); }
+:root[data-theme="dark"] [class~="text-[#2A2112]"] { color: var(--sh-text); }
+:root[data-theme="dark"] [class~="focus:border-[#2A2112]"]:focus { border-color: var(--sh-text); }
+/* dourado de texto/ícone: versão mais clara para ter contraste sobre fundo escuro */
+:root[data-theme="dark"] [class~="text-[#9A6F08]"],
+:root[data-theme="dark"] [class~="hover:text-[#9A6F08]"]:hover { color: #D4A024; }
