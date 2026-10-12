@@ -1,5 +1,6 @@
 import { ThemeToggle, GoogleLogin, LogoMenuButton, Modal, ModalActions } from './kit';
 import { ADORACAO_LOGO_ROUND } from './brand';
+import { subscribeToPush, unsubscribeFromPush, showDeviceNotification } from './lib/push';
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from './lib/supabase';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
@@ -45,20 +46,8 @@ function handleSupabaseError(error: any, operationType: string, path: string | n
   toast.error(`Erro no banco de dados (${operationType}): ${error.message || 'Erro desconhecido'}`);
 }
 
-// Helper to safely show local notifications
-const showLocalNotification = (title: string, options?: NotificationOptions) => {
-  if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return;
-  try {
-    if (typeof Notification === 'function') {
-      new Notification(title, options);
-    } else {
-      console.warn('Browser has Notification object but it is not a constructor');
-    }
-  } catch (e) {
-    console.warn('Browser rejected notification constructor:', e);
-    // Fallback: we already store notifications in the database/UI, so this is just a local enhancement
-  }
-};
+// Mostra a notificação no aparelho (via service worker; `tag` evita duplicar com o push)
+const showLocalNotification = (title: string, options?: NotificationOptions) => { void showDeviceNotification(title, options); };
 
 // Helper to convert various date formats (ISO string, legacy Firestore timestamp object) to JS Date
 const toJSDate = (ts: any): Date => {
@@ -231,6 +220,13 @@ export default function App() {
     }
   };
 
+  // Push: inscreve este aparelho quando a permissão está concedida
+  useEffect(() => {
+    if (notificationPermission === 'granted' && user?.id) {
+      subscribeToPush(user.id).catch(e => console.warn('Push:', e));
+    }
+  }, [notificationPermission, user?.id]);
+
   // Vacant Slot Notification Checker (Global)
   useEffect(() => {
     if (notificationPermission !== 'granted' || !user) return;
@@ -292,7 +288,8 @@ export default function App() {
                 if (user.id === recipientId) {
                   showLocalNotification('Horário Vago!', {
                     body: `O horário de ${timeStr} na missão ${mission.name} está sem adoradores.`,
-                    icon: '/pwa-192x192.png'
+                    tag: notificationId,
+                    data: { link: `?missionId=${mission.id}` }
                   });
                 }
               }
@@ -422,7 +419,8 @@ export default function App() {
 
             showLocalNotification('Adoração Hoje!', {
               body: `Lembrete: Você tem adoração hoje às ${timeStr}.`,
-              icon: '/pwa-192x192.png'
+              tag: notificationId,
+              data: { link: `?missionId=${(slot as any).missionId}` }
             });
           }
         } catch (error) {
@@ -1179,6 +1177,7 @@ export default function App() {
 
   const handleLogout = async () => {
     try {
+      await unsubscribeFromPush();
       await supabase.auth.signOut();
       setSelectedMission(null);
       setView('missions');
