@@ -12,7 +12,9 @@ export default defineConfig(({mode}) => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.ico', 'favicon.png', 'apple-touch-icon.png', 'logo.png'],
+        // o service worker gerado carrega também as notificações push
+        workbox: { importScripts: ['push-sw.js'] },
+        includeAssets: ['favicon.ico', 'favicon.png', 'apple-touch-icon.png', 'logo.png', 'push-sw.js'],
         manifest: {
           name: 'Adoração Shalom',
           short_name: 'Adoração Sh',
