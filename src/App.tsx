@@ -1,3 +1,4 @@
+import { ThemeToggle, GoogleLogin } from './kit';
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from './lib/supabase';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
@@ -2253,6 +2254,15 @@ export default function App() {
                 {isLoggingIn ? 'Processando...' : (isSignUp ? 'Criar Conta' : 'Entrar')}
               </button>
             </form>
+              <div className="mt-6 space-y-3">
+                <div className="flex items-center gap-3 text-xs text-slate-400">
+                  <span className="h-px flex-1 bg-slate-200" />
+                  ou
+                  <span className="h-px flex-1 bg-slate-200" />
+                </div>
+                <GoogleLogin supabase={supabase as any} onError={(m: string) => alert(m)} />
+                <p className="text-center text-xs text-slate-500">Use o mesmo e-mail do seu cadastro.</p>
+              </div>
 
             <button 
               onClick={() => setIsSignUp(!isSignUp)}
@@ -2564,6 +2574,7 @@ export default function App() {
                 onClick={requestNotificationPermission} 
               />
             )}
+            <div className="pt-6"><ThemeToggle compact /></div>
             <div className="pt-10">
               <SidebarItem 
                 icon={<LogOut size={20} />} 

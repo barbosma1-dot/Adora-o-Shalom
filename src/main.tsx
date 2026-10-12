@@ -1,3 +1,4 @@
+import { initTheme } from './kit';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
@@ -45,6 +46,7 @@ class GlobalErrorBoundary extends React.Component<{ children: React.ReactNode },
 
 const container = document.getElementById('root');
 if (container) {
+  initTheme();
   const root = createRoot(container);
   root.render(
     <GlobalErrorBoundary>
