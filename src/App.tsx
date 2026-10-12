@@ -175,18 +175,24 @@ export default function App() {
     }
   };
 
-  // Notification Permission Check
+  // Notification Permission Check: só lê a permissão (o pedido é feito ao tocar em "Ativar no Dispositivo",
+  // porque o navegador bloqueia sozinho pedidos feitos sem toque da pessoa) e acompanha mudanças feitas nas configurações.
   useEffect(() => {
-    if (!supabase) return;
-    if ('Notification' in window) {
-      setNotificationPermission(Notification.permission);
-      // Proactively ask for permission if not yet decided
-      if (Notification.permission === 'default') {
-        setTimeout(() => {
-          requestNotificationPermission();
-        }, 3000); // Wait 3 seconds after load
-      }
-    }
+    if (!('Notification' in window)) return;
+    const sync = () => setNotificationPermission(Notification.permission);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('focus', sync);
+    let status: PermissionStatus | null = null;
+    navigator.permissions?.query({ name: 'notifications' as PermissionName }).then((st) => {
+      status = st;
+      st.onchange = sync;
+    }).catch(() => {});
+    return () => {
+      document.removeEventListener('visibilitychange', sync);
+      window.removeEventListener('focus', sync);
+      if (status) status.onchange = null;
+    };
   }, []);
 
   const requestNotificationPermission = async () => {
@@ -198,7 +204,7 @@ export default function App() {
     
     console.log('Current permission:', Notification.permission);
     if (Notification.permission === 'denied') {
-      toast.error('Notificações bloqueadas. Ative nas configurações do navegador.');
+      toast.error('Notificações bloqueadas para este app. No Android: Configurações do Chrome > Configurações do site > Notificações > Adoração > Permitir. Depois volte aqui.', { duration: 10000 });
       return;
     }
 
