@@ -56,7 +56,7 @@ export async function unsubscribeFromPush() {
  */
 export async function showDeviceNotification(title: string, options: NotificationOptions = {}) {
   if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return;
-  const opts: NotificationOptions = { icon: '/icon-192.png', badge: '/icon-192.png', ...options };
+  const opts: NotificationOptions = { icon: '/icon-192.png', badge: '/badge-96.png', ...options };
   try {
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.getRegistration();
