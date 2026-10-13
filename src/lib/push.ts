@@ -1,8 +1,4 @@
-import { toast } from 'sonner';
 import { supabase } from './supabase';
-
-// DIAGNÓSTICO TEMPORÁRIO: mostra na tela por que a inscrição não foi gravada. Remover depois do teste.
-const diag = (msg: string) => toast.error('Push: ' + msg, { duration: 12000 });
 
 /** Chave pública VAPID (a privada fica só no Supabase). */
 const VAPID_PUBLIC_KEY = (import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined)?.trim();
@@ -21,38 +17,23 @@ export function pushSupported() {
 
 /** Inscreve este aparelho para receber push e guarda a inscrição no Supabase. */
 export async function subscribeToPush(userId: string) {
-  if (!pushSupported()) return diag('este navegador não suporta push.');
-  if (!VAPID_PUBLIC_KEY) return diag('o app foi gerado sem VITE_VAPID_PUBLIC_KEY (refaça o deploy no Cloudflare).');
-  if (!supabase) return diag('Supabase não configurado.');
+  if (!pushSupported() || !VAPID_PUBLIC_KEY || !supabase) return;
   if (Notification.permission !== 'granted') return;
-  let sub: PushSubscription | null = null;
-  try {
-    const reg = await Promise.race([
-      navigator.serviceWorker.ready,
-      new Promise<never>((_, rej) => setTimeout(() => rej(new Error('service worker não ficou pronto em 10s')), 10000)),
-    ]);
-    sub = await reg.pushManager.getSubscription();
-    if (!sub) {
-      sub = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
-      });
-    }
-  } catch (e: any) {
-    return diag('falha ao inscrever o aparelho: ' + (e?.message || e));
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+    });
   }
   const json = sub.toJSON();
-  if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return diag('inscrição sem chaves.');
+  if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return;
   const { error } = await supabase.from('push_subscriptions').upsert(
     { user_id: userId, endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth },
     { onConflict: 'endpoint' }
   );
-  if (error) {
-    console.warn('Push: não foi possível salvar a inscrição', error.message);
-    diag('não salvou no banco: ' + error.message);
-  } else {
-    toast.success('Push: aparelho inscrito.');
-  }
+  if (error) console.warn('Push: não foi possível salvar a inscrição', error.message);
 }
 
 /** Remove a inscrição deste aparelho (ao sair da conta). */
